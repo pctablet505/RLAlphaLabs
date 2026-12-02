@@ -810,15 +810,18 @@ section { padding: 84px 0; position: relative; }
   border-radius: var(--rl); padding: 28px;
   display: flex; flex-direction: column; gap: 16px;
   box-shadow: var(--shadow);
+  min-width: 0; max-width: 100%;
 }
-.cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.cform-group { display: flex; flex-direction: column; gap: 6px; }
+.contact-wrap > * { min-width: 0; }
+.cform-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.cform-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .cform-group label { font-size: 11.5px; font-weight: 600; color: var(--t2); letter-spacing: 0.6px; text-transform: uppercase; font-family: var(--mono); }
 .cform-group input, .cform-group select, .cform-group textarea {
   background: var(--bg0); border: 1px solid var(--border-md);
   border-radius: 10px; padding: 11px 14px;
   color: var(--t0); font-family: var(--sans); font-size: 14.5px;
   transition: border-color var(--t);
+  width: 100%; max-width: 100%; min-width: 0;
 }
 .cform-group input:focus, .cform-group select:focus, .cform-group textarea:focus {
   outline: none; border-color: var(--cyan);
@@ -838,6 +841,46 @@ section { padding: 84px 0; position: relative; }
 }
 .cform-success h3 { font-family: var(--head); color: var(--t0); margin-bottom: 8px; }
 .cform-success p { font-size: 14px; color: var(--t1); }
+.brief-preview {
+  text-align: left;
+  background: var(--bg0);
+  border: 1px solid var(--border-md);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--t0);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.brief-copy-status {
+  font-size: 12.5px;
+  font-family: var(--mono);
+  color: var(--cyan);
+  margin-top: 8px;
+  min-height: 18px;
+}
+.cform-err {
+  font-size: 13px;
+  color: var(--amber);
+  margin: 4px 0 0;
+  text-align: center;
+}
+.sim-calc-note {
+  text-align: left;
+  margin-top: 10px;
+}
 
 /* ─── 7. FOOTER ────────────────────────────────────────────────── */
 footer { border-top: 1px solid var(--border); background: var(--bg0); padding: 56px 0 36px; position: relative; z-index: 1; }

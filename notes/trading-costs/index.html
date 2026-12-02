@@ -2,11 +2,11 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YPHYHU7Cdrkfq8ehcfhIrC07XN1Y4wNc6JIyUM8Qq9g=' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YPHYHU7Cdrkfq8ehcfhIrC07XN1Y4wNc6JIyUM8Qq9g=' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#02060f" />
   <title>What Trading Really Costs on NSE · RL Alpha Labs</title>
-  <meta name="description" content="Complete breakdown of Indian equity trading friction: 52.93 bps statutory CNC round-trip at ₹5k/leg, flat ₹15.34 CDSL DP sell charges, 24–55.4 bps NSE spreads, and the 20.8% STCG vs 13.0% LTCG FIFO tax wedge." />
+  <meta name="description" content="Complete breakdown of Indian equity trading friction: 52.93 bps statutory CNC round-trip at ₹5k/leg, flat ₹15.34 CDSL DP sell charges, live 5-level NSE order-book spreads (3.37–7.52 bps) vs. daily-OHLCV proxies, and the 20.8% STCG vs 13.0% LTCG FIFO tax wedge." />
   <link rel="canonical" href="https://rlalphalabs.com/notes/trading-costs/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -37,7 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/style.css" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://rlalphalabs.com/#organization","name":"RL Alpha Labs","alternateName":["RLAlphaLabs","RL Alpha Labs India"],"url":"https://rlalphalabs.com/","email":"connect@rlalphalabs.com","foundingDate":"2025-05","description":"Research-stage quantitative finance and systems engineering lab stress-testing AI and reinforcement learning strategies on survivorship-free Indian equities (NSE and BSE) with exact statutory costs and FIFO taxes.","image":{"@type":"ImageObject","url":"https://rlalphalabs.com/og.png","width":1200,"height":630},"address":{"@type":"PostalAddress","addressCountry":"IN"},"areaServed":"IN","knowsAbout":["Quantitative Finance India","National Stock Exchange of India (NSE) Microstructure","Survivorship Bias in Equity Backtesting","Indian Equity Transaction Cost Modeling (STT, CDSL DP, GST, Stamp Duty)","FIFO Capital Gains Tax Modeling (Section 111A STCG, Section 112A LTCG)","Reinforcement Learning for Portfolio Allocation","JAX and XLA Hardware-Accelerated Simulation","Post-Earnings Announcement Drift (PEAD) India"]},{"@type":"WebSite","@id":"https://rlalphalabs.com/#website","url":"https://rlalphalabs.com/","name":"RL Alpha Labs","alternateName":"RLAlphaLabs","description":"Quantitative Research, Point-in-Time NSE Simulation & Pure-JAX XLA Engineering","inLanguage":"en-IN","publisher":{"@id":"https://rlalphalabs.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://rlalphalabs.com/notes/trading-costs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rlalphalabs.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://rlalphalabs.com/research/"},{"@type":"ListItem","position":3,"name":"Indian Equity Trading Costs & FIFO Tax","item":"https://rlalphalabs.com/notes/trading-costs/"}]},{"@type":"TechArticle","@id":"https://rlalphalabs.com/notes/trading-costs/#article","url":"https://rlalphalabs.com/notes/trading-costs/","headline":"What Trading Really Costs on NSE · RL Alpha Labs","name":"What Trading Really Costs on NSE · RL Alpha Labs","description":"Complete breakdown of Indian equity trading friction: 52.93 bps statutory CNC round-trip at ₹5k/leg, flat ₹15.34 CDSL DP sell charges, 24–55.4 bps NSE spreads, and the 20.8% STCG vs 13.0% LTCG FIFO tax wedge.","inLanguage":"en-IN","datePublished":"2026-02-01","dateModified":"2026-10-15","isPartOf":{"@id":"https://rlalphalabs.com/#website"},"author":{"@id":"https://rlalphalabs.com/#organization"},"publisher":{"@id":"https://rlalphalabs.com/#organization"},"image":"https://rlalphalabs.com/og.png","mainEntityOfPage":"https://rlalphalabs.com/notes/trading-costs/"}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://rlalphalabs.com/#organization","name":"RL Alpha Labs","alternateName":["RLAlphaLabs","RL Alpha Labs India"],"url":"https://rlalphalabs.com/","foundingDate":"2025-05","description":"Research-stage quantitative finance and systems engineering lab stress-testing AI and reinforcement learning strategies on survivorship-free Indian equities (NSE and BSE) with exact statutory costs and FIFO taxes.","image":{"@type":"ImageObject","url":"https://rlalphalabs.com/og.png","width":1200,"height":630},"address":{"@type":"PostalAddress","addressCountry":"IN"},"areaServed":"IN","knowsAbout":["Quantitative Finance India","National Stock Exchange of India (NSE) Microstructure","Survivorship Bias in Equity Backtesting","Indian Equity Transaction Cost Modeling (STT, CDSL DP, GST, Stamp Duty)","FIFO Capital Gains Tax Modeling (Section 111A STCG, Section 112A LTCG)","Reinforcement Learning for Portfolio Allocation","JAX and XLA Hardware-Accelerated Simulation","Post-Earnings Announcement Drift (PEAD) India"]},{"@type":"WebSite","@id":"https://rlalphalabs.com/#website","url":"https://rlalphalabs.com/","name":"RL Alpha Labs","alternateName":"RLAlphaLabs","description":"Quantitative Research, Point-in-Time NSE Simulation & Pure-JAX XLA Engineering","inLanguage":"en-IN","publisher":{"@id":"https://rlalphalabs.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://rlalphalabs.com/notes/trading-costs/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rlalphalabs.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://rlalphalabs.com/research/"},{"@type":"ListItem","position":3,"name":"Indian Equity Trading Costs & FIFO Tax","item":"https://rlalphalabs.com/notes/trading-costs/"}]},{"@type":"TechArticle","@id":"https://rlalphalabs.com/notes/trading-costs/#article","url":"https://rlalphalabs.com/notes/trading-costs/","headline":"What Trading Really Costs on NSE · RL Alpha Labs","name":"What Trading Really Costs on NSE · RL Alpha Labs","description":"Complete breakdown of Indian equity trading friction: 52.93 bps statutory CNC round-trip at ₹5k/leg, flat ₹15.34 CDSL DP sell charges, live 5-level NSE order-book spreads (3.37–7.52 bps) vs. daily-OHLCV proxies, and the 20.8% STCG vs 13.0% LTCG FIFO tax wedge.","inLanguage":"en-IN","datePublished":"2026-02-01","dateModified":"2026-11-25","isPartOf":{"@id":"https://rlalphalabs.com/#website"},"author":{"@id":"https://rlalphalabs.com/#organization"},"publisher":{"@id":"https://rlalphalabs.com/#organization"},"image":"https://rlalphalabs.com/og.png","mainEntityOfPage":"https://rlalphalabs.com/notes/trading-costs/"}]}
   </script>
 </head>
 <body>
@@ -88,8 +88,8 @@
     <div class="breadcrumbs"><a href="../../">Home</a><span>/</span><a href="../../research/">Research &amp; Notes</a><span>/</span>What Trading Really Costs</div>
     <div class="sec-label">Field Note · Indian Market Microstructure &amp; Tax Law</div>
     <h1 class="sec-h2">What Trading Really Costs<br /><span class="grad">on NSE Equities</span></h1>
-    <p class="lead">Zero-brokerage marketing hides the four largest drags on Indian retail equity portfolios: statutory delivery taxes (22.25 bps), the flat ₹15.34 CDSL depository sell fee, order-book spreads (24–55 bps), and mandatory FIFO capital-gains tax realization.</p>
-    <p class="dateline mono">Updated October 2026 · Rates re-checked 22 October 2026 · Public Statutory &amp; Microstructure Reference</p>
+    <p class="lead">Zero-brokerage marketing hides the four largest drags on Indian retail equity portfolios: statutory delivery taxes (22.25 bps), the flat ₹15.34 CDSL depository sell fee, live order-book spreads (3.37–7.52 bps continuous vs. 10.09–16.06 bps in the final 2 minutes), and mandatory FIFO capital-gains tax realization.</p>
+    <p class="dateline mono">Updated November 2026 · Added 9-day live 5-level NSE order-book spread measurements · Public Statutory &amp; Microstructure Reference</p>
   </div>
 </header>
 
@@ -104,8 +104,8 @@
       <ul>
         <li><b>Securities Transaction Tax (STT):</b> <code>0.10%</code> (10.00 bps) on the buy leg + <code>0.10%</code> (10.00 bps) on the sell leg = <b>20.00 bps</b> round-trip. Unlike intraday (MIS) trades where STT is only <code>0.025%</code> on the sell side, delivery trades pay 8× higher STT.</li>
         <li><b>Indian Stamp Duty:</b> <code>0.015%</code> (<b>1.50 bps</b>) charged on the buy leg.</li>
-        <li><b>NSE Exchange Transaction Charge:</b> <code>~0.00307%</code> (0.307 bps) per leg = <b>0.614 bps</b> round-trip.</li>
-        <li><b>SEBI Turnover Fee &amp; IPFT:</b> <code>~0.0001%</code> per leg = <b>0.02 bps</b> round-trip.</li>
+        <li><b>NSE Exchange Transaction Charge &amp; IPFT:</b> <code>~0.00307%</code> (0.307 bps, incl. ₹10/cr IPFT) per leg = <b>0.614 bps</b> round-trip.</li>
+        <li><b>SEBI Turnover Fee:</b> <code>0.0001%</code> (₹10/crore) per leg = <b>0.02 bps</b> round-trip.</li>
         <li><b>18% GST:</b> Levied on brokerage, exchange turnover charges, SEBI fees, and depository charges (<b>~0.11 bps</b> proportional component).</li>
       </ul>
       <p class="now"><span class="now-l mono">Proportional Floor</span>Before a single paisa of bid-ask spread, market impact, or depository fee is counted, every NSE delivery round-trip starts at a hard statutory floor of <b>22.25 bps</b>.</p>
@@ -120,30 +120,32 @@
       </ul>
       <p class="now"><span class="now-l mono">Break-Even Floor</span>Across our capital-scale audits (including whole-share lot rounding and calibrated spreads), active multi-stock delivery portfolios face a structural break-even floor in the <b>high lakhs</b>. Below ₹3 Lakh, fixed per-scrip DP fees and integer-share rounding overwhelm even a +6%/yr gross signal.</p>
 
-      <h2>3. Order-Book Spreads &amp; Whole-Share Lot Rounding</h2>
-      <p>Closing prices in daily OHLCV databases are last-traded prices, not executable quotes. Crossing the live NSE order book incurs an additional effective round-trip spread that scales with market-cap tier:</p>
+      <h2>3. Order-Book Spreads, Closing-Window Jump &amp; Whole-Share Lot Rounding</h2>
+      <p>Closing prices in daily OHLCV databases are last-traded prices, not executable quotes. Earlier in our research we used conservative daily-OHLCV Corwin-Schultz spread proxies (<code>24–28 bps</code> large-cap, <code>33.7 bps</code> top-300, <code>46.5–55.4 bps</code> tail). In October–November 2026 we captured <b>9 complete non-expiry live NSE sessions of 5-level order books</b> (15 October – 3 November 2026, 600 equities) under a frozen measurement rule:</p>
       <ul>
-        <li><b>NIFTY 50 / Top-100 Liquid Large-Caps:</b> <code>24–28 bps</code> median round-trip effective spread + minimal market impact at retail ticket sizes.</li>
-        <li><b>Top-300 Mid-Cap Universe:</b> <code>33.7 bps</code> calibrated Corwin-Schultz / order-book round-trip spread.</li>
-        <li><b>Broad NIFTY 500 Tail (Ranks 301–500):</b> <code>46.5–55.4 bps</code> round-trip spread, with frequent 5% circuit-filter locks during earnings and macro shocks.</li>
+        <li><b>Ranks 1–300 Continuous Book (15:00–15:30 IST):</b> Median round-trip walk cost is <b>3.37 bps</b> at ₹30,000 legs (99.5% filled inside 5 levels), <b>4.00 bps</b> at ₹1 Lakh (93.8% inside 5 levels), and <b>4.53 bps</b> at ₹2 Lakh — <b>8×–10× lower</b> than the 33.7 bps daily-OHLCV proxy.</li>
+        <li><b>Ranks 301–600 Continuous Book (15:00–15:30 IST):</b> <b>7.52 bps</b> median at ₹30,000 (96.9% inside 5 levels), but at ₹1 Lakh legs <b>64.5% of name-days exhaust all 5 visible book levels</b> (extrapolated floor 11.93 bps; 86.9% exhaust 5 levels at ₹2 Lakh).</li>
+        <li><b>Final-2-Minute Jump (15:28–15:30 IST, non-derivative cash names):</b> Spreads widen <b>2×–3×</b> to <b>10.09 bps</b> (Ranks 1–300 @ ₹30k) and <b>16.06 bps</b> (Ranks 301–600 @ ₹30k). Market impact beyond 5 levels and post-close auction fill risk remain unmeasured.</li>
       </ul>
+      <p class="now"><span class="now-l mono">November 2026 Addendum</span>Live 5-level NSE spreads are far tighter than daily-OHLCV proxies in continuous trading, which shifts the dominant retail equity cost onto <b>statutory STT + flat ₹15.34 DP fees</b> (26.85–52.93 bps) and the <b>annual FIFO tax wedge</b> — while thin books still punish ₹1L+ legs outside the top 300.</p>
       <p>Additionally, Indian brokers do not support fractional shares. When an equal-weight ₹2 Lakh portfolio tries to allocate ₹6,667 into a stock trading at ₹4,200/share, integer-share rounding forces a 37% weight error on that name.</p>
 
       <h2>4. The Mandatory FIFO Tax Wedge: 20.8% STCG vs. 13.0% LTCG</h2>
       <p>Under Section 45(2A) of the Indian Income Tax Act and CBDT Circular 768, investors cannot cherry-pick which tax lots to sell (such as Highest-Cost-First). Every demat account is legally required to match sells against buys in strict <b>First-In, First-Out (FIFO)</b> order.</p>
       <p>Under the Finance (No. 2) Act 2024 regime (including the 4% Health &amp; Education Cess):</p>
       <ul>
-        <li><b>Short-Term Capital Gains (STCG, held ≤ 12 months, s.111A):</b> Taxed at <code>20.0% × 1.04 =</code> <b>20.8%</b> at the end of every financial year.</li>
-        <li><b>Long-Term Capital Gains (LTCG, held &gt; 12 months, s.112A):</b> Taxed at <code>12.5% × 1.04 =</code> <b>13.0%</b> above the ₹1.25 Lakh annual exemption.</li>
+        <li><b>Short-Term Capital Gains (STCG, held ≤ 12 months, ITA 2025 s.196 / old s.111A):</b> Taxed at <code>20.0% × 1.04 =</code> <b>20.8%</b> at the end of every financial year.</li>
+        <li><b>Long-Term Capital Gains (LTCG, held &gt; 12 months, ITA 2025 s.198 / old s.112A):</b> Taxed at <code>12.5% × 1.04 =</code> <b>13.0%</b> above the ₹1.25 Lakh annual exemption.</li>
         <li><b>The Passive Index Fund Advantage:</b> A low-cost NIFTY 500 Index Fund rebalances internally without triggering investor-level capital gains tax, deferring taxation to a single terminal 13.0% LTCG redemption. Over 20.7 years (2006–2026), quarterly rebalancing of a direct 300-stock basket lost <b>2.14%/yr</b> to cumulative transaction costs and annual FIFO STCG realizations—trailing the index fund in <b>69 of 70 (Capital × Breadth) tiers</b>.</li>
       </ul>
       <p class="now"><span class="now-l mono">Portfolio Rule</span>To survive after tax, an active Indian equity system must keep annual turnover low, enforce hysteresis retention bands, and defer non-urgent sales of winning lots that are approaching the 365-day LTCG boundary.</p>
 
       <h2>Test Your Own Portfolio Numbers</h2>
-      <p>We built an interactive calculator on the home page that runs this exact statutory, spread, and FIFO tax math across account sizes from ₹1 Lakh to ₹2 Crore.</p>
+      <p>Run the exact FY2026-27 statutory fee schedule across NSE Equity Delivery (CNC), Intraday (MIS), Futures (0.05% April 2026 STT), and Options (0.15% April 2026 STT) with our live order-book spread presets, or compare portfolio scale curves on the home page.</p>
       <div class="cta-row">
-        <a class="btn-primary" href="../../#simulator">Launch Friction Simulator →</a>
-        <a class="btn-ghost" href="../../notes/backtest-traps/">Next: 8 Backtest Traps That Fooled Us →</a>
+        <a class="btn-primary" href="../../tools/cost-calculator/">Launch Equity &amp; F&amp;O Cost Calculator →</a>
+        <a class="btn-ghost" href="../../#simulator">Home Friction Simulator</a>
+        <a class="btn-ghost" href="../../notes/backtest-traps/">Next: 8 Backtest Traps →</a>
       </div>
 
     </div>
@@ -191,7 +193,8 @@
           <li><a href="../../experiments/scaled-training.html">JAX Scaled Training</a></li>
           <li><a href="../../notes/how-we-run-ai-agents/">AI Agent Lab Rules</a></li>
           <li><a href="../../traction/">Roadmap</a></li>
-          <li><a href="../../tools/">Open-Source Tools</a></li>
+          <li><a href="../../tools/">Tools</a></li>
+          <li><a href="../../audits/">Audits</a></li>
           <li><a href="../../join/">Join the lab</a></li>
           <li><a href="../../about/">About</a></li>
           <li><a href="../../privacy/">Privacy</a></li>

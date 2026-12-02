@@ -29,10 +29,10 @@
 ## Organization & Contact
 - [About RL Alpha Labs](https://rlalphalabs.com/about/)
 - [Engineering Roadmap & Traction](https://rlalphalabs.com/traction/)
-- [Tools & Open-Source Software](https://rlalphalabs.com/tools/): Servedeck, GLM-5.3 on a single GPU, hostops, cost calculator, and pilot services
-- [NSE Equity Trading Cost & Tax-Drag Calculator](https://rlalphalabs.com/tools/cost-calculator/): Browser-only CNC/MIS statutory fee schedule and compounding tax-drag calculator
-- [Mutual Fund Redemption Planner & Client Memos](https://rlalphalabs.com/tools/tax-planner/): Lot-level FY2026-27 redemption memo pilot (proprietary engine)
-- [Cost, Tax & Backtest Realism Audits](https://rlalphalabs.com/audits/): Fixed-scope internal engineering and statistical checks for trading and wealth-tech teams
+- [Tools & Open-Source Software](https://rlalphalabs.com/tools/): Servedeck, GLM-5.3 on a single GPU, hostops, NSE Equity & F&O cost calculator, Mutual Fund Redemption Engine, and technical audits
+- [NSE Equity & F&O Trading Cost Calculator](https://rlalphalabs.com/tools/cost-calculator/): Browser-only CNC, MIS, Futures (0.05% Apr 2026 STT), and Options (0.15% Apr 2026 STT) statutory fee calculator with live 5-level NSE order-book spreads (3.37–7.52 bps) and yearly tax-drag hurdle
+- [Mutual Fund Redemption Engine (B2B VPC & RIA Seat)](https://rlalphalabs.com/tools/tax-planner/): Proprietary FY2026-27 / Income-tax Act, 2025 lot-level HiGHS MILP redemption solver with 29,000+ AMFI/ISIN coverage, Jan 31, 2018 grandfathering, surcharge marginal relief, and multi-split 90-day cliff scans
+- [Cost, Tax & Fintech Calculation Audits](https://rlalphalabs.com/audits/): Fixed-scope internal engineering, statutory tax-oracle QA, and backtest realism checks for Indian wealth-tech platforms and trading teams
 - [Collaborate / Join the Lab](https://rlalphalabs.com/join/)
 - [Research Log & Blog](https://rlalphalabs.com/blog/)
-- Contact: via the contact form at `https://rlalphalabs.com/#contact`
+- Contact: via the brief composer at `https://rlalphalabs.com/#contact` or LinkedIn (`https://www.linkedin.com/in/pctablet505/`)

@@ -22,14 +22,18 @@ the bar set for them.
 ## What one trade costs
 
 Many backtests assume 10 to 15 basis points a trade. A buy and a later sale on NSE cost this, from the lab's
-[costs note](https://rlalphalabs.com/notes/trading-costs/) (rates read on 22 October 2026; a basis point is 0.01%):
+[costs note](https://rlalphalabs.com/notes/trading-costs/) (statutory rates & live 5-level spreads updated November 2026; a basis point is 0.01%):
 
-| Cost | Basis points |
+| Cost | Basis points |
 |---|---|
-| Taxes and exchange fees | 22.25 |
+| Taxes and exchange fees (equity delivery, CNC) | 22.25 |
 | A flat ₹15.34 fee for each stock sold, on a ₹5,000 position | 30.68 |
 | The same fee on a ₹50,000 position | 3.07 |
-| The spread between buying and selling prices, large to smaller companies | 24 to 55.4 |
+| Live 5-level NSE order-book spread, 15:00–15:30 IST (Ranks 1–300 to 301–600 @ ₹30k, Nov 2026) | 3.37 to 7.52 |
+| Final-2-minute spread jump, 15:28–15:30 IST (non-F&O cash names @ ₹30k) | 10.09 to 16.06 |
+| Earlier daily-OHLCV Corwin-Schultz proxy (conservative upper bound) | 24 to 55.4 |
+
+Run exact CNC, MIS, and Budget 2026 F&O fees interactively in the [NSE Cost Calculator](https://rlalphalabs.com/tools/cost-calculator/).
 
 ## The eight traps
 

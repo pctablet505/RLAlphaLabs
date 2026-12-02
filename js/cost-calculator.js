@@ -1,6 +1,7 @@
-/* Browser-only NSE cash-equity transaction cost & tax-drag calculator.
-   Rates align with NSE circulars NSE/FA/64232, 56129, 73061 and Zerodha's
-   published NSE equity delivery (CNC) and intraday (MIS) fee schedule.
+/* Browser-only NSE transaction cost & tax-drag calculator (CNC, MIS, NFO Futures & Options).
+   Equity cash rates align with NSE circulars NSE/FA/64232, 56129, 73061; F&O rates align with
+   Finance Act 2026 STT (effective 1 April 2026: 0.05% futures sell, 0.15% options sell premium)
+   and Zerodha's published NSE fee schedule (incl. NSE IPFT).
    Strictly DOM-API rendering (safe text nodes only). */
 (function () {
   "use strict";
@@ -11,42 +12,105 @@
 
   const RATES = {
     CNC: {
+      label: "Equity Delivery (CNC)",
+      legNoun: "Holdings (K stocks)",
+      legUnit: "CNC leg",
+      ladderCol: "DP Fee Drag",
+      brokerageMode: "pct_cap",
       brokeragePct: 0.0,
       brokerageCap: 0.0,
-      sttBuyPct: 0.001,        // 0.10% buy
-      sttSellPct: 0.001,       // 0.10% sell
-      exchangePct: 0.0000307,  // Rs 307/crore per side (NSE txn + IPFT)
-      sebiPct: 0.000001,       // Rs 10/crore per side
-      stampBuyPct: 0.00015,    // 0.015% buy only
-      gstRate: 0.18,           // 18% on (brokerage + exchange + SEBI)
+      sttBuyPct: 0.001,         // 0.10% buy
+      sttSellPct: 0.001,        // 0.10% sell
+      exchangePct: 0.0000307,   // Rs 307/crore per side (NSE txn + IPFT)
+      sebiPct: 0.000001,        // Rs 10/crore per side
+      stampBuyPct: 0.00015,     // 0.015% buy only
+      gstRate: 0.18,            // 18% on (brokerage + exchange + SEBI)
+      usesDp: true,
+      taxGroup: "CNC",
+      ladderSizes: [1000, 2500, 5000, 10000, 20000, 30000, 50000, 100000],
     },
     MIS: {
-      brokeragePct: 0.0003,    // min(0.03%, Rs 20) per executed order
+      label: "Equity Intraday (MIS)",
+      legNoun: "Concurrent Positions (K)",
+      legUnit: "MIS leg",
+      ladderCol: "Brokerage Drag",
+      brokerageMode: "pct_cap",
+      brokeragePct: 0.0003,     // min(0.03%, Rs 20) per executed order
       brokerageCap: 20.0,
       sttBuyPct: 0.0,
-      sttSellPct: 0.00025,     // 0.025% sell only
-      exchangePct: 0.0000307,
-      sebiPct: 0.000001,
-      stampBuyPct: 0.00003,    // 0.003% buy only
+      sttSellPct: 0.00025,      // 0.025% sell only
+      exchangePct: 0.0000307,   // Rs 307/crore per side (NSE txn + IPFT)
+      sebiPct: 0.000001,        // Rs 10/crore per side
+      stampBuyPct: 0.00003,     // 0.003% buy only
       gstRate: 0.18,
+      usesDp: false,
+      taxGroup: "MIS",
+      ladderSizes: [5000, 10000, 25000, 50000, 100000, 200000, 500000, 1000000],
+    },
+    NFO_FUT: {
+      label: "NSE Equity Futures (Apr 2026 STT)",
+      legNoun: "Positions / Contracts (K)",
+      legUnit: "Futures notional leg",
+      ladderCol: "Brokerage Drag",
+      brokerageMode: "pct_cap",
+      brokeragePct: 0.0003,     // min(0.03%, Rs 20) per executed order
+      brokerageCap: 20.0,
+      sttBuyPct: 0.0,
+      sttSellPct: 0.0005,       // 0.05% sell side (Finance Act 2026, effective Apr 1, 2026)
+      exchangePct: 0.0000183,   // 0.00173% NSE txn + 0.00010% IPFT = 0.00183%/side
+      sebiPct: 0.000001,        // Rs 10/crore per side
+      stampBuyPct: 0.00002,     // 0.002% buy only
+      gstRate: 0.18,
+      usesDp: false,
+      taxGroup: "NFO",
+      ladderSizes: [100000, 250000, 500000, 750000, 1000000, 1500000, 2500000, 5000000],
+    },
+    NFO_OPT: {
+      label: "NSE Equity Options (Premium, Apr 2026 STT)",
+      legNoun: "Concurrent Option Legs (K)",
+      legUnit: "Option premium leg",
+      ladderCol: "Flat ₹20 Brok Drag",
+      brokerageMode: "flat",
+      brokeragePct: 0.0,
+      brokerageCap: 20.0,       // Flat Rs 20 per executed order (Rs 40/RT + GST)
+      sttBuyPct: 0.0,
+      sttSellPct: 0.0015,       // 0.15% sell side on premium (Finance Act 2026, effective Apr 1, 2026)
+      exchangePct: 0.0003553,   // 0.03503% NSE txn + 0.00050% IPFT = 0.03553%/side on premium
+      sebiPct: 0.000001,        // Rs 10/crore per side on premium
+      stampBuyPct: 0.00003,     // 0.003% buy only on premium
+      gstRate: 0.18,
+      usesDp: false,
+      taxGroup: "NFO",
+      ladderSizes: [5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000],
     },
   };
 
-  const TAX_MODES_CNC = [
-    { value: "STCG", label: "STCG (20.8% incl. 4% cess)", rate: 0.20 * 1.04, desc: "yearly at 20.8% STCG" },
-    { value: "LTCG", label: "LTCG (13.0% incl. 4% cess)", rate: 0.125 * 1.04, desc: "yearly at 13.0% LTCG" },
-  ];
+  const TAX_MODES = {
+    CNC: [
+      { value: "STCG", label: "STCG (20.8% incl. 4% cess)", rate: 0.20 * 1.04, desc: "yearly at 20.8% STCG (ITA 2025 s.196)" },
+      { value: "LTCG", label: "LTCG (13.0% incl. 4% cess)", rate: 0.125 * 1.04, desc: "yearly at 13.0% LTCG (ITA 2025 s.198)" },
+    ],
+    MIS: [
+      { value: "SLAB30", label: "30% slab (31.2% incl. 4% cess)", rate: 0.30 * 1.04, desc: "yearly at 31.2% speculative slab (ITA 2025 s.66(31) / old s.43(5))" },
+      { value: "SLAB20", label: "20% slab (20.8% incl. 4% cess)", rate: 0.20 * 1.04, desc: "yearly at 20.8% speculative slab (ITA 2025 s.66(31) / old s.43(5))" },
+      { value: "SLAB15", label: "15% slab (15.6% incl. 4% cess)", rate: 0.15 * 1.04, desc: "yearly at 15.6% speculative slab (ITA 2025 s.66(31) / old s.43(5))" },
+      { value: "SLAB10", label: "10% slab (10.4% incl. 4% cess)", rate: 0.10 * 1.04, desc: "yearly at 10.4% speculative slab (ITA 2025 s.66(31) / old s.43(5))" },
+      { value: "SLAB0", label: "0% slab (exempt)", rate: 0.0, desc: "at 0% slab (exempt)" },
+    ],
+    NFO: [
+      { value: "SLAB30", label: "30% slab (31.2% non-speculative biz)", rate: 0.30 * 1.04, desc: "yearly at 31.2% non-speculative F&O slab (ITA 2025 s.66(31) / old s.43(5) carve-out)" },
+      { value: "SLAB20", label: "20% slab (20.8% non-speculative biz)", rate: 0.20 * 1.04, desc: "yearly at 20.8% non-speculative F&O slab (ITA 2025 s.66(31) / old s.43(5) carve-out)" },
+      { value: "SLAB15", label: "15% slab (15.6% non-speculative biz)", rate: 0.15 * 1.04, desc: "yearly at 15.6% non-speculative F&O slab (ITA 2025 s.66(31) / old s.43(5) carve-out)" },
+      { value: "SLAB10", label: "10% slab (10.4% non-speculative biz)", rate: 0.10 * 1.04, desc: "yearly at 10.4% non-speculative F&O slab (ITA 2025 s.66(31) / old s.43(5) carve-out)" },
+      { value: "SLAB0", label: "0% slab (exempt)", rate: 0.0, desc: "at 0% slab (exempt)" },
+    ],
+  };
 
-  // Intraday cash equity is speculative business income (s.43(5)), taxed at investor slab + 4% cess.
-  const TAX_MODES_MIS = [
-    { value: "SLAB30", label: "30% slab (31.2% incl. 4% cess)", rate: 0.30 * 1.04, desc: "yearly at 31.2% slab (s.43(5))" },
-    { value: "SLAB20", label: "20% slab (20.8% incl. 4% cess)", rate: 0.20 * 1.04, desc: "yearly at 20.8% slab (s.43(5))" },
-    { value: "SLAB15", label: "15% slab (15.6% incl. 4% cess)", rate: 0.15 * 1.04, desc: "yearly at 15.6% slab (s.43(5))" },
-    { value: "SLAB10", label: "10% slab (10.4% incl. 4% cess)", rate: 0.10 * 1.04, desc: "yearly at 10.4% slab (s.43(5))" },
-    { value: "SLAB0", label: "0% slab (exempt)", rate: 0.0, desc: "at 0% slab (exempt)" },
-  ];
+  let lastTaxGroup = null;
 
-  let lastProduct = null;
+  function resolveProduct(raw) {
+    return Object.prototype.hasOwnProperty.call(RATES, raw) ? raw : "CNC";
+  }
 
   function parseFiniteInput(id, fallback) {
     const node = document.getElementById(id);
@@ -57,14 +121,17 @@
     return Number.isFinite(n) ? n : fallback;
   }
 
-  function syncTaxOptions(product) {
+  function syncProductUI(product) {
+    const cfg = RATES[product];
     const sel = document.getElementById("calcTaxMode");
     const dpInput = document.getElementById("calcDpFee");
     const dpLabel = document.getElementById("calcDpFeeLabel");
+    const stocksLabel = document.getElementById("calcStocksLabel");
+    const capitalLabel = document.getElementById("calcCapitalLabel");
     const ladderCol = document.getElementById("ladderSecondCol");
-    const opts = product === "MIS" ? TAX_MODES_MIS : TAX_MODES_CNC;
+    const opts = TAX_MODES[cfg.taxGroup];
 
-    if (lastProduct !== product) {
+    if (lastTaxGroup !== cfg.taxGroup && sel) {
       const prev = sel.value;
       sel.replaceChildren();
       for (const item of opts) {
@@ -73,37 +140,45 @@
         o.textContent = item.label;
         sel.appendChild(o);
       }
-      if (opts.some((item) => item.value === prev)) {
-        sel.value = prev;
-      } else {
-        sel.value = opts[0].value;
-      }
-      lastProduct = product;
+      sel.value = opts.some((item) => item.value === prev) ? prev : opts[0].value;
+      lastTaxGroup = cfg.taxGroup;
     }
 
-    if (dpInput) {
-      dpInput.disabled = product === "MIS";
+    if (capitalLabel) {
+      if (product === "NFO_OPT") capitalLabel.textContent = "Total Option Premium Deployed (₹)";
+      else if (product === "NFO_FUT") capitalLabel.textContent = "Total Futures Notional Exposure (₹)";
+      else capitalLabel.textContent = "Total Capital (₹)";
     }
+    if (stocksLabel) stocksLabel.textContent = cfg.legNoun;
+    if (dpInput) dpInput.disabled = !cfg.usesDp;
     if (dpLabel) {
-      dpLabel.textContent = product === "MIS" ? "DP Sell Fee (₹0 for MIS intraday)" : "DP Sell Fee / Scrip (₹)";
+      const dpOffNames = { MIS: "MIS intraday", NFO_FUT: "NSE Futures", NFO_OPT: "NSE Options" };
+      dpLabel.textContent = cfg.usesDp
+        ? "DP Sell Fee / Scrip (₹)"
+        : "DP Sell Fee (₹0 for " + (dpOffNames[product] || product) + ")";
     }
-    if (ladderCol) {
-      ladderCol.textContent = product === "MIS" ? "Brokerage Drag" : "DP Fee Drag";
-    }
+    if (ladderCol) ladderCol.textContent = cfg.ladderCol;
   }
 
   function calcRoundTrip(product, legValue, customDp) {
     const r = RATES[product] || RATES.CNC;
-    const brokSide = r.brokerageCap > 0
-      ? Math.min(legValue * r.brokeragePct, r.brokerageCap)
-      : legValue * r.brokeragePct;
+    let brokSide = 0.0;
+    if (legValue > 0) {
+      if (r.brokerageMode === "flat") {
+        brokSide = r.brokerageCap;
+      } else if (r.brokerageCap > 0) {
+        brokSide = Math.min(legValue * r.brokeragePct, r.brokerageCap);
+      } else {
+        brokSide = legValue * r.brokeragePct;
+      }
+    }
     const sttBuy = legValue * r.sttBuyPct;
     const sttSell = legValue * r.sttSellPct;
     const exchSide = legValue * r.exchangePct;
     const sebiSide = legValue * r.sebiPct;
     const stampBuy = legValue * r.stampBuyPct;
     const gstSide = (brokSide + exchSide + sebiSide) * r.gstRate;
-    const dpSell = product === "CNC" && legValue > 0 ? customDp : 0.0;
+    const dpSell = r.usesDp && legValue > 0 ? customDp : 0.0;
 
     const totalBrokerage = brokSide * 2;
     const totalStt = sttBuy + sttSell;
@@ -147,18 +222,19 @@
   }
 
   function update() {
-    const product = document.getElementById("calcProduct").value === "MIS" ? "MIS" : "CNC";
-    syncTaxOptions(product);
+    const product = resolveProduct(document.getElementById("calcProduct").value);
+    const cfg = RATES[product];
+    syncProductUI(product);
 
-    const capital = Math.max(1000, parseFiniteInput("calcCapital", 100000));
-    const stocks = Math.max(1, Math.min(1000, Math.round(parseFiniteInput("calcStocks", 20))));
-    const turnover = Math.max(0, parseFiniteInput("calcTurnover", 1.0));
-    const spreadBps = Math.max(0, parseFiniteInput("calcSpread", 0));
+    const capital = Math.max(1000, Math.min(1e12, parseFiniteInput("calcCapital", 1000000)));
+    const stocks = Math.max(1, Math.min(1000, Math.round(parseFiniteInput("calcStocks", 30))));
+    const turnover = Math.max(0, Math.min(10000, parseFiniteInput("calcTurnover", 1.0)));
+    const spreadBps = Math.max(0, Math.min(5000, parseFiniteInput("calcSpread", 0)));
     const grossCagrPct = Math.max(0, Math.min(50, parseFiniteInput("calcGrossCagr", 13.0)));
     const years = Math.max(1, Math.min(30, Math.round(parseFiniteInput("calcYears", 20))));
-    const dpFee = Math.max(0, parseFiniteInput("calcDpFee", DEFAULT_DP_FEE_INR));
+    const dpFee = Math.max(0, Math.min(5000, parseFiniteInput("calcDpFee", DEFAULT_DP_FEE_INR)));
 
-    const opts = product === "MIS" ? TAX_MODES_MIS : TAX_MODES_CNC;
+    const opts = TAX_MODES[cfg.taxGroup];
     const selectedMode = document.getElementById("calcTaxMode").value;
     const taxMeta = opts.find((item) => item.value === selectedMode) || opts[0];
     const activeTaxRate = taxMeta.rate;
@@ -201,10 +277,9 @@
 
     document.getElementById("outLegSize").textContent = formatINR(legValue, 0);
     document.getElementById("outStatBps").textContent = rt.statutoryBps.toFixed(2) + " bps";
-    document.getElementById("outStatSub").textContent =
-      product === "CNC"
-        ? "DP fee alone: " + rt.dpBps.toFixed(2) + " bps (" + formatINR(rt.dp, 2) + "/sell)"
-        : "Brokerage alone: " + rt.brokerageBps.toFixed(2) + " bps (" + formatINR(rt.brokerage, 2) + "/RT)";
+    document.getElementById("outStatSub").textContent = cfg.usesDp
+      ? "DP fee alone: " + rt.dpBps.toFixed(2) + " bps (" + formatINR(rt.dp, 2) + "/sell)"
+      : "Brokerage alone: " + rt.brokerageBps.toFixed(2) + " bps (" + formatINR(rt.brokerage, 2) + "/RT)";
     document.getElementById("outAllInBps").textContent = allInBps.toFixed(2) + " bps";
     document.getElementById("outAnnualDrag").textContent =
       annualCostDragPct.toFixed(2) + " pp/yr pre-tax drag @ " + turnover.toFixed(2) + " RT/yr";
@@ -215,11 +290,18 @@
     // Component breakdown table
     const body = document.getElementById("breakdownBody");
     body.replaceChildren();
+    const sttLabel = product === "NFO_OPT"
+      ? "Securities Transaction Tax (0.15% sell premium, Apr 2026)"
+      : product === "NFO_FUT"
+        ? "Securities Transaction Tax (0.05% sell notional, Apr 2026)"
+        : product === "MIS"
+          ? "Securities Transaction Tax (0.025% sell)"
+          : "Securities Transaction Tax (0.10% buy + 0.10% sell)";
     const rows = [
       ["Brokerage (both legs)", rt.brokerage, false],
-      ["Securities Transaction Tax (STT)", rt.stt, false],
+      [sttLabel, rt.stt, false],
       ["NSE Exchange Txn + IPFT", rt.exchange, false],
-      ["SEBI Turnover Fee", rt.sebi, false],
+      ["SEBI Turnover Fee (₹10/cr/side)", rt.sebi, false],
       ["Stamp Duty (buy side only)", rt.stamp, false],
       ["GST (18% on brok + exch + SEBI)", rt.gst, false],
       ["CDSL/Broker DP Fee (sell, incl. GST)", rt.dp, false],
@@ -240,7 +322,7 @@
     // Leg-size ladder table — highlight strictly the single closest bucket.
     const ladderBody = document.getElementById("ladderBody");
     ladderBody.replaceChildren();
-    const sizes = [1000, 2500, 5000, 10000, 20000, 30000, 50000, 100000];
+    const sizes = cfg.ladderSizes;
     let closestIdx = 0;
     let bestDiff = Math.abs(sizes[0] - legValue);
     for (let i = 1; i < sizes.length; i++) {
@@ -255,7 +337,7 @@
       const m = calcRoundTrip(product, sz, dpFee);
       const tr = el("tr", i === closestIdx ? "is-win" : "");
       tr.appendChild(el("td", "num", formatINR(sz, 0)));
-      const secondColVal = product === "MIS" ? m.brokerageBps : m.dpBps;
+      const secondColVal = cfg.usesDp ? m.dpBps : m.brokerageBps;
       tr.appendChild(el("td", "num", secondColVal.toFixed(2) + " bps"));
       tr.appendChild(el("td", "num", m.statutoryBps.toFixed(2) + " bps"));
       tr.appendChild(el("td", "num", (m.statutoryBps + spreadBps).toFixed(2) + " bps"));
@@ -271,9 +353,10 @@
       : "leads a deferred NIFTY 500 index fund by " + Math.abs(gapRounded).toFixed(2) + " pp/yr";
     const wedgeSigned = (wedgeDisplay >= 0 ? "+" : "-") + Math.abs(wedgeDisplay).toFixed(2);
     const exitTaxNote = years === 1 ? " exit tax (13.0% LTCG rate, assumes >12m hold)" : " exit tax";
+    const exemptionNote = cfg.taxGroup === "CNC" ? ", no ₹1.25L exemption, no surcharge" : ", no surcharge";
     const line =
       "Over " + yrLabel + " at " + grossCagrPct.toFixed(1) + "% gross CAGR (taxed " + taxMeta.desc +
-      ", assuming 100% annual realization, no ₹1.25L exemption, no surcharge), the active basket " +
+      ", assuming 100% annual realization" + exemptionNote + "), the active strategy " +
       gapPhrase + " after tax (" +
       afterTaxCostDragPp.toFixed(2) + " pp/yr after-tax cost drag " +
       (wedgeDisplay >= 0 ? "+ " + wedgeDisplay.toFixed(2) : "- " + Math.abs(wedgeDisplay).toFixed(2)) +
@@ -283,7 +366,7 @@
     const liveNode = document.getElementById("calcLiveStatus");
     if (liveNode) {
       liveNode.textContent =
-        product + " leg " + formatINR(legValue, 0) + ": statutory floor " +
+        cfg.label + " leg " + formatINR(legValue, 0) + ": statutory floor " +
         rt.statutoryBps.toFixed(2) + " bps, all-in " + allInBps.toFixed(2) +
         " bps, excess gross return needed " + formatSignedPp(excessAlphaNeeded) +
         " (wedge " + wedgeSigned + " pp/yr).";
@@ -301,10 +384,12 @@
     }
     for (const btn of document.querySelectorAll(".preset-chip")) {
       btn.addEventListener("click", () => {
+        const prod = btn.getAttribute("data-product");
         const cap = btn.getAttribute("data-cap");
         const k = btn.getAttribute("data-k");
         const rt = btn.getAttribute("data-rt");
         const spr = btn.getAttribute("data-spread");
+        if (prod !== null) document.getElementById("calcProduct").value = resolveProduct(prod);
         if (cap !== null) document.getElementById("calcCapital").value = cap;
         if (k !== null) document.getElementById("calcStocks").value = k;
         if (rt !== null) document.getElementById("calcTurnover").value = rt;
