@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YPHYHU7Cdrkfq8ehcfhIrC07XN1Y4wNc6JIyUM8Qq9g=' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YPHYHU7Cdrkfq8ehcfhIrC07XN1Y4wNc6JIyUM8Qq9g=' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RL Alpha Labs — Quantitative Research, NSE Simulation &amp; JAX XLA Engineering</title>
   <meta name="description" content="Research-stage startup stress-testing AI trading ideas against Indian market reality: survivorship-free NSE simulation, exact fees and FIFO tax, pure-JAX engineering. No live capital deployed." />
@@ -48,8 +48,9 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous" defer></script>
 
   <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}#contactForm{display:none!important}</style></noscript>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://rlalphalabs.com/#organization","name":"RL Alpha Labs","alternateName":["RLAlphaLabs","RL Alpha Labs India"],"url":"https://rlalphalabs.com/","email":"connect@rlalphalabs.com","foundingDate":"2025-05","founder":{"@type":"Person","@id":"https://pctablet505.github.io/#person","name":"Rahul Kumar","url":"https://pctablet505.github.io/","sameAs":["https://github.com/pctablet505","https://www.linkedin.com/in/pctablet505/"]},"description":"Research-stage quantitative finance and systems engineering lab stress-testing AI and reinforcement learning strategies on survivorship-free Indian equities (NSE and BSE) with exact statutory costs and FIFO taxes.","image":{"@type":"ImageObject","url":"https://rlalphalabs.com/og.png","width":1200,"height":630},"address":{"@type":"PostalAddress","addressCountry":"IN"},"areaServed":"IN","knowsAbout":["Quantitative Finance India","National Stock Exchange of India (NSE) Microstructure","Survivorship Bias in Equity Backtesting","Indian Equity Transaction Cost Modeling (STT, CDSL DP, GST, Stamp Duty)","FIFO Capital Gains Tax Modeling (Section 111A STCG, Section 112A LTCG)","Reinforcement Learning for Portfolio Allocation","JAX and XLA Hardware-Accelerated Simulation","Post-Earnings Announcement Drift (PEAD) India"]},{"@type":"WebSite","@id":"https://rlalphalabs.com/#website","url":"https://rlalphalabs.com/","name":"RL Alpha Labs","alternateName":"RLAlphaLabs","description":"Quantitative Research, Point-in-Time NSE Simulation & Pure-JAX XLA Engineering","inLanguage":"en-IN","publisher":{"@id":"https://rlalphalabs.com/#organization"}},{"@type":"WebPage","@id":"https://rlalphalabs.com/#webpage","url":"https://rlalphalabs.com/","name":"RL Alpha Labs — Quantitative Research, NSE Simulation & JAX XLA Engineering","isPartOf":{"@id":"https://rlalphalabs.com/#website"},"about":{"@id":"https://rlalphalabs.com/#organization"},"description":"Research-stage startup stress-testing AI trading ideas against Indian market reality: survivorship-free NSE simulation, exact fees and FIFO tax, pure-JAX engineering.","inLanguage":"en-IN"},{"@type":"SoftwareApplication","name":"NSE Retail Friction & FIFO Tax Hurdle Simulator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://rlalphalabs.com/#simulator","description":"Interactive calculator computing the gross annual return required on NSE equity delivery portfolios to tie a passive NIFTY 500 index fund after STT, stamp duty, GST, flat ₹15.34 CDSL depository sell charges, bid-ask spreads, and FIFO STCG/LTCG taxes.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://rlalphalabs.com/#organization"}},{"@type":"FAQPage","@id":"https://rlalphalabs.com/#faq","mainEntity":[{"@type":"Question","name":"What is the true retail hurdle rate on NSE equity delivery after trading costs and FIFO taxes?","acceptedAnswer":{"@type":"Answer","text":"Because NSE delivery trades incur 10 bps STT on both buy and sell, 15 bps buy stamp duty, exchange/SEBI fees with 18% GST, a flat ₹15.34 CDSL depository charge on every sell line, bid-ask spreads, and mandatory FIFO capital-gains taxes (20.8% STCG / 13.0% LTCG), a typical ₹10 Lakh quarterly-rebalanced 30-stock portfolio loses ~4.45%/yr to friction and needs ~17.9%/yr gross just to tie a passive NIFTY 500 index fund (~13.45%/yr net)."}},{"@type":"Question","name":"How much does survivorship bias inflate Indian stock market (NSE) backtests?","acceptedAnswer":{"@type":"Answer","text":"Standard broker APIs drop delisted tokens, omitting 1,142 dead NSE companies (~30% of historical listings since 2000). Selecting a universe from today's active stock list inflates simulated annual returns by +2.3%/yr to +6.0%/yr of phantom alpha."}},{"@type":"Question","name":"Do high-turnover reinforcement learning or LLM filing strategies survive real NSE trading costs?","acceptedAnswer":{"@type":"Answer","text":"Across 3,865 pre-registered trials and 34 hypothesis families tested on our 26-year point-in-time NSE panel, high-turnover continuous RL failed the cost wall (-1.96 IR) and an LLM corporate filing reader added only +1.4 percentage points over accounting numbers alone (below the 53+ bps round-trip cost bar). Only 3 low-turnover, tax-gated architectures survived all stress gates."}}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://rlalphalabs.com/#organization","name":"RL Alpha Labs","alternateName":["RLAlphaLabs","RL Alpha Labs India"],"url":"https://rlalphalabs.com/","foundingDate":"2025-05","founder":{"@type":"Person","@id":"https://pctablet505.github.io/#person","name":"Rahul Kumar","url":"https://pctablet505.github.io/","sameAs":["https://github.com/pctablet505","https://www.linkedin.com/in/pctablet505/"]},"description":"Research-stage quantitative finance and systems engineering lab stress-testing AI and reinforcement learning strategies on survivorship-free Indian equities (NSE and BSE) with exact statutory costs and FIFO taxes.","image":{"@type":"ImageObject","url":"https://rlalphalabs.com/og.png","width":1200,"height":630},"address":{"@type":"PostalAddress","addressCountry":"IN"},"areaServed":"IN","knowsAbout":["Quantitative Finance India","National Stock Exchange of India (NSE) Microstructure","Survivorship Bias in Equity Backtesting","Indian Equity Transaction Cost Modeling (STT, CDSL DP, GST, Stamp Duty)","FIFO Capital Gains Tax Modeling (Section 111A STCG, Section 112A LTCG)","Reinforcement Learning for Portfolio Allocation","JAX and XLA Hardware-Accelerated Simulation","Post-Earnings Announcement Drift (PEAD) India"]},{"@type":"WebSite","@id":"https://rlalphalabs.com/#website","url":"https://rlalphalabs.com/","name":"RL Alpha Labs","alternateName":"RLAlphaLabs","description":"Quantitative Research, Point-in-Time NSE Simulation & Pure-JAX XLA Engineering","inLanguage":"en-IN","publisher":{"@id":"https://rlalphalabs.com/#organization"}},{"@type":"WebPage","@id":"https://rlalphalabs.com/#webpage","url":"https://rlalphalabs.com/","name":"RL Alpha Labs — Quantitative Research, NSE Simulation & JAX XLA Engineering","isPartOf":{"@id":"https://rlalphalabs.com/#website"},"about":{"@id":"https://rlalphalabs.com/#organization"},"description":"Research-stage startup stress-testing AI trading ideas against Indian market reality: survivorship-free NSE simulation, exact fees and FIFO tax, pure-JAX engineering.","inLanguage":"en-IN"},{"@type":"SoftwareApplication","name":"NSE Retail Friction & FIFO Tax Hurdle Simulator","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://rlalphalabs.com/#simulator","description":"Interactive calculator computing the gross annual return required on NSE equity delivery portfolios to tie a passive NIFTY 500 index fund after STT, stamp duty, GST, flat ₹15.34 CDSL depository sell charges, bid-ask spreads, and FIFO STCG/LTCG taxes.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@id":"https://rlalphalabs.com/#organization"}},{"@type":"FAQPage","@id":"https://rlalphalabs.com/#faq","mainEntity":[{"@type":"Question","name":"What is the true retail hurdle rate on NSE equity delivery after trading costs and FIFO taxes?","acceptedAnswer":{"@type":"Answer","text":"Because NSE delivery trades incur 10 bps STT on both buy and sell, 1.5 bps buy stamp duty, exchange/SEBI fees with 18% GST, a flat ₹15.34 CDSL depository charge on every sell line, bid-ask spreads, and mandatory FIFO capital-gains taxes (20.8% STCG / 13.0% LTCG), a typical ₹10 Lakh quarterly-rebalanced 30-stock portfolio loses ~4.45%/yr to friction under conservative daily-OHLCV spread proxies (or ~3.8%/yr using our 3.37–4.00 bps live 5-level NSE order-book spreads) and still needs ~17–18%/yr gross just to tie a passive NIFTY 500 index fund (~13.45%/yr net)."}},{"@type":"Question","name":"How much does survivorship bias inflate Indian stock market (NSE) backtests?","acceptedAnswer":{"@type":"Answer","text":"Standard broker APIs drop delisted tokens, omitting 1,142 dead NSE companies (~30% of historical listings since 2000). Selecting a universe from today's active stock list inflates simulated annual returns by +2.3%/yr to +6.0%/yr of phantom alpha."}},{"@type":"Question","name":"Do high-turnover reinforcement learning or LLM filing strategies survive real NSE trading costs?","acceptedAnswer":{"@type":"Answer","text":"Across 3,865 pre-registered trials and 34 hypothesis families tested on our 26-year point-in-time NSE panel, high-turnover continuous RL failed the cost wall (-1.96 IR) and an LLM corporate filing reader added only +1.4 percentage points over accounting numbers alone (below the 53+ bps round-trip cost bar). Only 3 low-turnover, tax-gated architectures survived all stress gates."}}]}]}
   </script>
 </head>
 <body>
@@ -72,7 +73,8 @@
       <li><a href="#intuition">Quant Quiz</a></li>
       <li><a href="#ledger">Verdicts</a></li>
       <li><a href="#engineering">Engineering</a></li>
-      <li><a href="#traps">8 Traps</a></li>
+      <li><a href="tools/">Tools</a></li>
+      <li><a href="audits/">Audits</a></li>
       <li><a href="research/">Research</a></li>
     </ul>
     <div class="nav-cta">
@@ -92,6 +94,10 @@
     <a href="#ledger">Verdicts</a>
     <a href="#engineering">Engineering</a>
     <a href="#traps">8 Traps</a>
+    <a href="tools/">Tools</a>
+    <a href="tools/cost-calculator/">Cost Calculator</a>
+    <a href="tools/tax-planner/">Tax Planner</a>
+    <a href="audits/">Audits</a>
     <a href="research/">Research</a>
     <a href="experiments/">Benchmarks</a>
     <a href="traction/">Roadmap</a>
@@ -395,6 +401,9 @@
             </div>
           </div>
         </details>
+        <p class="cform-note sim-calc-note">
+          This overview simulator uses conservative daily-OHLCV spreads (28–46.5 bps). For exact CNC, MIS, and Budget 2026 F&amp;O fees calibrated to our live 5-level NSE order-book spreads (3.37–7.52 bps), use the <a href="tools/cost-calculator/">NSE Equity &amp; F&amp;O Cost Calculator →</a>
+        </p>
       </div>
     </div>
 
@@ -1175,38 +1184,55 @@
       </div>
 
       <div class="reveal">
-        <form class="cform" id="contactForm" action="mailto:connect@rlalphalabs.com" method="post" enctype="text/plain">
+        <noscript>
+          <div class="cform-success show">
+            <h3>JavaScript Disabled</h3>
+            <p>The brief composer runs locally in JavaScript. Reach out directly on <a href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">LinkedIn (in/pctablet505) ↗</a>.</p>
+          </div>
+        </noscript>
+        <form class="cform" id="contactForm" data-endpoint="">
           <div class="cform-row">
             <div class="cform-group">
               <label for="name">Your Name</label>
               <input type="text" id="name" name="name" placeholder="Aarav Mehta" required />
             </div>
             <div class="cform-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="aarav@domain.com" required />
+              <label for="email">Reply Email or LinkedIn Handle</label>
+              <input type="text" id="email" name="email" placeholder="aarav@domain.com or linkedin.com/in/..." required />
             </div>
           </div>
           <div class="cform-group">
             <label for="type">Inquiry Type</label>
             <select id="type" name="type">
+              <option value="B2B Engine License (VPC / API)">B2B Engine License (VPC / API)</option>
+              <option value="RIA / Advisor Local-First Pilot">RIA / Advisor Local-First Pilot</option>
+              <option value="Fintech / Wealth-Tech Calculation Audit">Fintech / Wealth-Tech Calculation Audit</option>
+              <option value="Cost, Tax &amp; Backtest Check (3-Day)">Cost, Tax &amp; Backtest Check (3-Day)</option>
               <option value="Research Collaboration">Research Collaboration</option>
-              <option value="Institutional / B2B Licensing">Institutional / B2B Licensing</option>
-              <option value="Engineering / Roles">Systems &amp; ML Engineering</option>
+              <option value="Systems &amp; ML Engineering">Systems &amp; ML Engineering</option>
               <option value="General Inquiry">General Inquiry</option>
             </select>
           </div>
           <div class="cform-group">
             <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell us about your background, research question, or how you'd like to collaborate..." required></textarea>
+            <textarea id="message" name="message" placeholder="Tell us about your platform, advisory practice, audit scope, or research question..." required></textarea>
           </div>
-          <button type="submit" class="cform-submit">Send via Email →</button>
-          <p class="cform-note">Opens your email app with this message pre-filled — nothing is sent until you press send there. Prefer webmail? Write to <a href="mailto:connect@rlalphalabs.com">connect@rlalphalabs.com</a> or reach out on <a href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>.</p>
+          <button type="submit" class="cform-submit">Prepare Inquiry Brief →</button>
+          <p class="cform-err" aria-live="polite"></p>
+          <p class="cform-note">Zero data is stored on any third-party form server. Submitting formats a structured brief you can copy and send directly on <a href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">LinkedIn (in/pctablet505) ↗</a>. Do not paste client PANs, CAS PDFs, or passwords here.</p>
         </form>
 
         <div class="cform-success" id="formSuccess">
           <div class="check">✓</div>
-          <h3>Message Prepared</h3>
-          <p>Your email app should have opened with your message — press send there to deliver it. Nothing opened? Write to <a href="mailto:connect@rlalphalabs.com">connect@rlalphalabs.com</a> directly, or connect on <a href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>.</p>
+          <h3>Inquiry Brief Ready</h3>
+          <p data-brief-lead>This static site does not publish an email inbox. Copy the structured brief below and send it via LinkedIn DM to start a conversation.</p>
+          <pre class="brief-preview" aria-label="Prepared inquiry brief"></pre>
+          <div class="brief-actions">
+            <button type="button" class="btn-primary" data-copy-brief>Copy Inquiry Brief</button>
+            <a class="btn-ghost" href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">Send on LinkedIn ↗</a>
+            <button type="button" class="btn-ghost" data-edit-brief>Edit</button>
+          </div>
+          <p class="brief-copy-status" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -1256,7 +1282,8 @@
           <li><a href="experiments/scaled-training.html">JAX Scaled Training</a></li>
           <li><a href="notes/how-we-run-ai-agents/">AI Agent Lab Rules</a></li>
           <li><a href="traction/">Roadmap</a></li>
-          <li><a href="tools/">Open-Source Tools</a></li>
+          <li><a href="tools/">Tools</a></li>
+          <li><a href="audits/">Audits</a></li>
           <li><a href="join/">Join the lab</a></li>
           <li><a href="about/">About</a></li>
           <li><a href="privacy/">Privacy</a></li>

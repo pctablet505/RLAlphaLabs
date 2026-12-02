@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YPHYHU7Cdrkfq8ehcfhIrC07XN1Y4wNc6JIyUM8Qq9g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#02060f" />
+  <title>NSE Equity &amp; F&amp;O Trading Cost Calculator (FY2026-27) — RL Alpha Labs</title>
+  <meta name="description" content="NSE equity delivery (CNC), intraday (MIS), and Budget 2026 F&amp;O (Futures 0.05% STT, Options 0.15% STT) transaction cost calculator with live 5-level NSE order-book spreads (3.4–7.5 bps) and yearly tax-drag hurdle." />
+  <link rel="canonical" href="https://rlalphalabs.com/tools/cost-calculator/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="alternate" hreflang="en-IN" href="https://rlalphalabs.com/tools/cost-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://rlalphalabs.com/tools/cost-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://rlalphalabs.com/tools/cost-calculator/" />
+  <link rel="alternate" type="application/atom+xml" title="RL Alpha Labs — Research &amp; Field Notes" href="https://rlalphalabs.com/feed.xml" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://rlalphalabs.com/tools/cost-calculator/" />
+  <meta property="og:site_name" content="RL Alpha Labs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NSE Equity &amp; F&amp;O Trading Cost Calculator (FY2026-27) — RL Alpha Labs" />
+  <meta property="og:description" content="Statutory fee calculator for NSE CNC, MIS, Futures (0.05% STT), and Options (0.15% STT) with live 5-level NSE order-book spreads and yearly tax compounding." />
+  <meta property="og:image" content="https://rlalphalabs.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RL Alpha Labs — NSE Equity and F&amp;O Trading Cost Calculator" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NSE Equity &amp; F&amp;O Trading Cost Calculator (FY2026-27) — RL Alpha Labs" />
+  <meta name="twitter:description" content="Statutory fee calculator for NSE CNC, MIS, Futures, and Options (Apr 2026 STT) with live NSE order-book spread presets." />
+  <meta name="twitter:image" content="https://rlalphalabs.com/og.png" />
+  <meta name="twitter:image:alt" content="RL Alpha Labs — NSE Equity and F&amp;O Trading Cost Calculator" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060d1c'/%3E%3Crect x='.75' y='.75' width='30.5' height='30.5' rx='6.25' fill='none' stroke='%2300c8f0' stroke-opacity='.35' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='14' fill='%2300c8f0'%3E%CE%B1L%3C/text%3E%3C/svg%3E" />
+  <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('rlal-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='light'?'#f7f8f6':'#02060f');}})();</script>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/revenue-tools.css" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ResearchOrganization","@id":"https://rlalphalabs.com/#organization","name":"RL Alpha Labs","url":"https://rlalphalabs.com/"},{"@type":"WebSite","@id":"https://rlalphalabs.com/#website","url":"https://rlalphalabs.com/","name":"RL Alpha Labs","inLanguage":"en-IN","publisher":{"@id":"https://rlalphalabs.com/#organization"}},{"@type":"BreadcrumbList","@id":"https://rlalphalabs.com/tools/cost-calculator/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rlalphalabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rlalphalabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Cost & Tax-Drag Calculator","item":"https://rlalphalabs.com/tools/cost-calculator/"}]},{"@type":"WebApplication","@id":"https://rlalphalabs.com/tools/cost-calculator/#webapp","url":"https://rlalphalabs.com/tools/cost-calculator/","name":"NSE Equity & F&O Trading Cost & Tax-Drag Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"inLanguage":"en-IN","datePublished":"2026-11-24","dateModified":"2026-11-25","publisher":{"@id":"https://rlalphalabs.com/#organization"}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="../../" class="logo">
+      <div class="logo-mark">αL</div>
+      <div class="logo-name">RL <span>Alpha</span> Labs</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../">Tools</a></li>
+      <li><a href="./" class="nav-on" aria-current="page">Cost Calculator</a></li>
+      <li><a href="../tax-planner/">Tax Planner</a></li>
+      <li><a href="../../audits/">Audits</a></li>
+      <li><a href="../../research/">Research</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="icon-sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="../../audits/" class="btn-primary">Cost &amp; Tax Check →</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../">Tools</a>
+    <a href="./" aria-current="page">Cost Calculator</a>
+    <a href="../tax-planner/">Tax Planner</a>
+    <a href="../../audits/">Audits</a>
+    <a href="../../research/">Research</a>
+    <a href="../../experiments/">Benchmarks</a>
+    <a href="../../traction/">Roadmap</a>
+    <a href="../../about/">About</a>
+    <a href="../../join/">Join the lab</a>
+    <a href="../../?topic=cost-check#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumbs"><a href="../../">Home</a> <span>/</span> <a href="../">Tools</a> <span>/</span> Cost &amp; Tax-Drag Calculator</div>
+      <div class="sec-label">Interactive Tool · NSE Equity (CNC, MIS) &amp; F&amp;O (Apr 2026 STT) · 100% In Browser</div>
+      <h1 class="sec-h2">NSE Equity &amp; F&amp;O Cost &amp;<br /><span class="grad">Break-Even Hurdle Calculator</span></h1>
+      <p>Exact Indian statutory fees for NSE Equity Delivery (CNC), Intraday (MIS), Futures (0.05% sell STT), and Options (0.15% sell STT on premium, effective April 1, 2026) — calibrated with our live 5-level NSE order-book spread measurements (3.37–7.52 bps in 15:00–15:30 IST, jumping to 10.09–16.06 bps in the final 2 minutes) and yearly tax compounding versus a deferred NIFTY 500 index fund.</p>
+    </div>
+  </section>
+
+  <section class="page-content">
+    <div class="container">
+      <div class="notice-bar">
+        <strong>Migrating a systematic equity or F&amp;O strategy off Zerodha Streak before December 10, 2026?</strong> Check your real per-leg friction before rewriting rules into Python: on small equity delivery legs, Zerodha's flat ₹15.34 sell DP fee adds +30.68 bps at ₹5,000; on Options, flat ₹40/RT brokerage + 0.15% April 2026 sell STT + 0.071% NSE/IPFT charges hit <strong>42.59 bps</strong> statutory at ₹25,000 premium and <strong>118.11 bps</strong> at ₹5,000 premium before spreads.
+      </div>
+
+      <p id="calcLiveStatus" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+      <div class="tool-grid">
+        <div class="tool-panel">
+          <h2>Segment &amp; Order Inputs</h2>
+          <div class="calc-field">
+            <label for="calcProduct">NSE Segment (FY2026-27 Schedule)</label>
+            <select id="calcProduct">
+              <option value="CNC" selected>Equity Delivery (CNC)</option>
+              <option value="MIS">Equity Intraday (MIS)</option>
+              <option value="NFO_FUT">NSE Equity Futures (0.05% Sell STT, Apr 2026)</option>
+              <option value="NFO_OPT">NSE Equity Options (0.15% Sell STT on Premium, Apr 2026)</option>
+            </select>
+          </div>
+          <div class="calc-row-2">
+            <div class="calc-field">
+              <label id="calcCapitalLabel" for="calcCapital">Total Capital (₹)</label>
+              <input id="calcCapital" type="number" min="1000" max="1000000000000" step="10000" value="1000000" />
+            </div>
+            <div class="calc-field">
+              <label id="calcStocksLabel" for="calcStocks">Holdings (K stocks)</label>
+              <input id="calcStocks" type="number" min="1" max="1000" value="30" />
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Measured NSE spread and segment presets">
+            <button type="button" class="preset-chip" data-product="CNC" data-cap="1000000" data-k="30" data-rt="1" data-spread="3.4">CNC Top-300 Live (3.4 bps)</button>
+            <button type="button" class="preset-chip" data-product="CNC" data-cap="100000" data-k="20" data-rt="1" data-spread="3.4">CNC ₹1L · K=20 (DP Wall)</button>
+            <button type="button" class="preset-chip" data-product="CNC" data-cap="1000000" data-k="30" data-rt="1" data-spread="7.5">CNC Ranks 301–600 (7.5 bps)</button>
+            <button type="button" class="preset-chip" data-product="CNC" data-cap="1000000" data-k="30" data-rt="1" data-spread="10.1">CNC Last-2-Min (10.1 bps)</button>
+            <button type="button" class="preset-chip" data-product="CNC" data-cap="1000000" data-k="30" data-rt="1" data-spread="33.7">OHLCV Proxy (33.7 bps)</button>
+            <button type="button" class="preset-chip" data-product="NFO_FUT" data-cap="500000" data-k="1" data-rt="12" data-spread="3.0">NFO Futures ₹5L (Apr 2026)</button>
+            <button type="button" class="preset-chip" data-product="NFO_OPT" data-cap="25000" data-k="1" data-rt="12" data-spread="15.0">NFO Options ₹25k Prem</button>
+          </div>
+          <div class="calc-row-2 calc-row-2-mt">
+            <div class="calc-field">
+              <label for="calcTurnover">Annual Turnover (RT/yr)</label>
+              <input id="calcTurnover" type="number" min="0" max="10000" step="0.25" value="1.0" />
+            </div>
+            <div class="calc-field">
+              <label for="calcSpread">Round-Trip Spread (bps)</label>
+              <input id="calcSpread" type="number" min="0" max="5000" step="0.1" value="3.4" />
+            </div>
+          </div>
+          <div class="calc-row-2">
+            <div class="calc-field">
+              <label for="calcGrossCagr">Baseline Gross Return (%/yr)</label>
+              <input id="calcGrossCagr" type="number" min="0" max="50" step="0.5" value="13.0" />
+            </div>
+            <div class="calc-field">
+              <label for="calcYears">Horizon (years)</label>
+              <input id="calcYears" type="number" min="1" max="30" value="20" />
+            </div>
+          </div>
+          <div class="calc-row-2">
+            <div class="calc-field">
+              <label for="calcTaxMode">Realized Tax Rate</label>
+              <select id="calcTaxMode">
+                <option value="STCG" selected>STCG (20.8% incl. 4% cess)</option>
+                <option value="LTCG">LTCG (13.0% incl. 4% cess)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label id="calcDpFeeLabel" for="calcDpFee">DP Sell Fee / Scrip (₹)</label>
+              <input id="calcDpFee" type="number" min="0" max="5000" step="0.01" value="15.34" />
+            </div>
+          </div>
+          <p class="small-note">Leg size computed automatically as <code>Capital / K = </code><strong id="outLegSize">₹33,333</strong>. Zero data leaves your browser. Switching to MIS (speculative business income) or F&amp;O (non-speculative business income carved out under ITA 2025 s.66(31) / old s.43(5)) switches tax options to slab rates and disables the delivery DP fee.</p>
+        </div>
+
+        <div>
+          <div class="calc-kpis">
+            <div class="calc-kpi accent-cyan">
+              <div class="calc-kpi-label">Statutory RT Floor</div>
+              <div id="outStatBps" class="calc-kpi-val">26.85 bps</div>
+              <div id="outStatSub" class="calc-kpi-sub">DP fee alone: 4.60 bps (₹15.34/sell)</div>
+            </div>
+            <div class="calc-kpi accent-amber">
+              <div class="calc-kpi-label">All-In RT (incl. Spread)</div>
+              <div id="outAllInBps" class="calc-kpi-val">30.25 bps</div>
+              <div id="outAnnualDrag" class="calc-kpi-sub">0.30 pp/yr pre-tax drag @ 1.00 RT/yr</div>
+            </div>
+            <div class="calc-kpi accent-green">
+              <div class="calc-kpi-label">Extra Alpha Needed to Tie Index</div>
+              <div id="outAlphaNeeded" class="calc-kpi-val">+2.57 pp/yr</div>
+              <div id="outAlphaSub" class="calc-kpi-sub">After cost &amp; yearly tax</div>
+            </div>
+          </div>
+
+          <noscript><div class="notice-bar">Enable JavaScript to recalculate live fee tables for custom inputs. Static figures above reflect the default ₹10L / K=30 CNC basket with live 3.4 bps Top-300 spread.</div></noscript>
+
+          <div class="tool-panel tool-panel-mb">
+            <h2>Per-Round-Trip Fee Breakdown</h2>
+            <p id="outGapLine" class="small-note copy-note-lead"></p>
+            <div class="overflow-x" tabindex="0" role="region" aria-label="Per-round-trip fee breakdown table">
+              <table class="rt-table">
+                <caption>Component costs per buy-and-sell round trip on one leg of size Capital / K.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Fee Component</th>
+                    <th scope="col" class="num">Rupees / Leg Pair</th>
+                    <th scope="col" class="num">Basis Points (RT)</th>
+                  </tr>
+                </thead>
+                <tbody id="breakdownBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tool-panel tool-panel-mb">
+            <h2>Measured Live NSE 5-Level Order-Book Spreads (Oct–Nov 2026)</h2>
+            <div class="overflow-x" tabindex="0" role="region" aria-label="Live NSE 5-level order-book spread measurements">
+              <table class="rt-table">
+                <caption>Median round-trip walk cost across 9 complete non-expiry live NSE sessions (15 Oct – 3 Nov 2026, frozen measurement protocol) vs. daily-OHLCV Corwin-Schultz proxy.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Liquidity Bucket &amp; Window</th>
+                    <th scope="col" class="num">₹30k Leg</th>
+                    <th scope="col" class="num">₹1L Leg</th>
+                    <th scope="col" class="num">₹2L Leg</th>
+                    <th scope="col">Depth Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-win">
+                    <td>Ranks 1–300 · 15:00–15:30 (<code>close30</code>)</td>
+                    <td class="num"><strong>3.37 bps</strong></td>
+                    <td class="num"><strong>4.00 bps</strong></td>
+                    <td class="num">4.53 bps</td>
+                    <td>99.5% fill inside 5 levels @ ₹30k (93.8% @ ₹1L)</td>
+                  </tr>
+                  <tr>
+                    <td>Ranks 301–600 · 15:00–15:30 (<code>close30</code>)</td>
+                    <td class="num">7.52 bps</td>
+                    <td class="num">11.93 bps*</td>
+                    <td class="num">17.56 bps*</td>
+                    <td>96.9% inside 5 levels @ ₹30k; <strong>64.5% exceed 5 levels @ ₹1L</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Ranks 1–300 (non-F&amp;O) · 15:28–15:30 (<code>last2</code>)</td>
+                    <td class="num">10.09 bps</td>
+                    <td class="num">13.10 bps</td>
+                    <td class="num">16.12 bps*</td>
+                    <td>3.0× wider than <code>close30</code> in final 2 minutes</td>
+                  </tr>
+                  <tr>
+                    <td>Ranks 301–600 · 15:28–15:30 (<code>last2</code>)</td>
+                    <td class="num">16.06 bps</td>
+                    <td class="num">22.49 bps*</td>
+                    <td class="num">31.11 bps*</td>
+                    <td>2.1× wider; thin book near close</td>
+                  </tr>
+                  <tr>
+                    <td>Legacy Daily-OHLCV Proxy (Corwin-Schultz)</td>
+                    <td class="num">33.72 bps</td>
+                    <td class="num">33.72 bps</td>
+                    <td class="num">33.72 bps</td>
+                    <td>Overstates continuous book 8×–10×; conservative tail upper bound</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small-note">*Extrapolated walk-cost floor when order size exceeds visible 5-level NSE book depth. Market impact beyond 5 levels and post-close auction fill probability are not included in the continuous-book medians.</p>
+          </div>
+
+          <div class="tool-panel">
+            <h2>Leg-Size Scaling Ladder (Why Small Legs Hurt)</h2>
+            <div class="overflow-x" tabindex="0" role="region" aria-label="Leg-size scaling ladder table">
+              <table class="rt-table">
+                <caption>How fixed per-sell DP fees (CNC) or brokerage caps (MIS / F&amp;O) compress round-trip friction as order size grows.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="num">Leg Size (₹)</th>
+                    <th scope="col" id="ladderSecondCol" class="num">DP Fee Drag</th>
+                    <th scope="col" class="num">Statutory Floor</th>
+                    <th scope="col" class="num">All-in (+Spread)</th>
+                    <th scope="col" class="num">₹ Statutory / RT</th>
+                  </tr>
+                </thead>
+                <tbody id="ladderBody"></tbody>
+              </table>
+            </div>
+            <p class="small-note">Rates match Zerodha's published NSE fee schedule and NSE circulars (NSE/FA/64232, 56129, 73061) plus Finance Act 2026 F&amp;O STT effective April 1, 2026: Equity cash ₹307/crore txn+IPFT/side, ₹10/cr SEBI, 0.10% CNC / 0.025% MIS sell STT, 0.015% CNC / 0.003% MIS buy stamp, ₹15.34 sell DP; Futures 0.05% sell STT, 0.00183% txn+IPFT/side, 0.002% buy stamp, min(0.03%, ₹20) brok; Options 0.15% sell STT on premium (exercised ITM options pay 0.15% on intrinsic value, not modeled here), 0.03553% txn+IPFT/side, 0.003% buy stamp, flat ₹20/order brok; 18% GST on brok+txn+SEBI. Annual tax comparison assumes a 0.20%/yr benchmark index-fund TER, 100% annual gain realization, no ₹1.25 lakh LTCG exemption, and excludes surcharge above ₹50 lakh total income. Read the full note in <a href="../../notes/trading-costs/">What Trading Really Costs on NSE</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel tool-panel-cta">
+        <div>
+          <h2 class="h-tight-top">Want your own backtest, trade log, or tax module verified against live NSE costs?</h2>
+          <p class="copy-muted-flush">Start with our <strong>₹35,000 3-day Cost, Tax &amp; Backtest Realism Check</strong>, or inspect our <strong>Mutual Fund Redemption Engine</strong> for RIAs and wealth-tech platforms.</p>
+        </div>
+        <div class="cta-row-sm">
+          <a href="../../audits/" class="btn-primary">Cost &amp; Tax Check →</a>
+          <a href="../tax-planner/" class="btn-ghost">Redemption Engine →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="../../" class="logo">
+          <div class="logo-mark">αL</div>
+          <div class="logo-name">RL <span>Alpha</span> Labs</div>
+        </a>
+        <p>Quantitative research, survivorship-free NSE simulation, and pure-JAX XLA systems engineering for Indian equity markets.</p>
+      </div>
+      <div class="foot-col">
+        <h2>Interactive</h2>
+        <ul>
+          <li><a href="../../#heroConsole">Benchmark Console</a></li>
+          <li><a href="../../#simulator">Simulator</a></li>
+          <li><a href="../../#intuition">Quant Quiz</a></li>
+          <li><a href="../../#ledger">Verdicts</a></li>
+          <li><a href="../../#engineering">Engineering</a></li>
+          <li><a href="../../#traps">8 Traps</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Research &amp; Notes</h2>
+        <ul>
+          <li><a href="../../research/">Research Hub</a></li>
+          <li><a href="../../research/problem-statement.html">Problem Statement</a></li>
+          <li><a href="../../research/methodology.html">System Methodology</a></li>
+          <li><a href="../../research/open-problems.html">20 Open Problems</a></li>
+          <li><a href="../../notes/trading-costs/">NSE Trading Costs</a></li>
+          <li><a href="../../notes/backtest-traps/">8 Backtest Traps</a></li>
+          <li><a href="../../notes/ideas-we-closed/">12 Closed Ideas</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h2>Lab</h2>
+        <ul>
+          <li><a href="../../experiments/">Benchmarks</a></li>
+          <li><a href="../../experiments/scaled-training.html">JAX Scaled Training</a></li>
+          <li><a href="../../notes/how-we-run-ai-agents/">AI Agent Lab Rules</a></li>
+          <li><a href="../../traction/">Roadmap</a></li>
+          <li><a href="../">Tools</a></li>
+          <li><a href="../../audits/">Audits</a></li>
+          <li><a href="../../join/">Join the lab</a></li>
+          <li><a href="../../about/">About</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 RL Alpha Labs · India · FY2026-27 NSE fee schedule for deterministic math &amp; education only.</p>
+      <div class="foot-legal">
+        <strong>Regulatory Disclaimer:</strong> Not SEBI-registered as an investment adviser or research analyst. This calculator uses deterministic Indian statutory rates and does not constitute investment or tax advice.
+      </div>
+    </div>
+  </div>
+</footer>
+<button id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+<script src="../../js/main.js"></script>
+<script src="../../js/cost-calculator.js"></script>
+</body>
+</html>
