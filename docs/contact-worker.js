@@ -1,9 +1,15 @@
 /**
- * Optional zero-dependency Cloudflare Worker for https://rlalphalabs.com/api/contact
+ * Optional zero-dependency Cloudflare Worker for https://api.rlalphalabs.com/api/contact
  *
- * Mandatory deployment prerequisites (owner-only, before binding route rlalphalabs.com/api/contact):
- *   1. Create a Cloudflare WAF Rate Limiting rule on path `/api/contact` (e.g. max 5 POST requests / 60 s per IP)
- *      to prevent spoofed-Origin webhook flooding.
+ * Deployment note (grey-cloud apex safety): `rlalphalabs.com` apex A/AAAA records and `www`
+ * CNAME stay DNS-only (grey-cloud) so GitHub Pages manages TLS directly; Worker routes and
+ * WAF rules do NOT run on grey-cloud records (causing HTTP 404 on `rlalphalabs.com/api/contact`).
+ * Attach this Worker to a proxied Worker Custom Domain `api.rlalphalabs.com` instead.
+ *
+ * Mandatory deployment prerequisites (owner-only, before merging live `data-endpoint` to `main`):
+ *   1. Create a Cloudflare WAF Rate Limiting rule matching
+ *      `http.host eq "api.rlalphalabs.com" and http.request.method eq "POST" and http.request.uri.path eq "/api/contact"`
+ *      (e.g. max 5 POST requests / 10 s per IP) to prevent spoofed-Origin webhook flooding.
  *   2. Leave `TURNSTILE_SECRET` UNSET unless you also embed the Cloudflare Turnstile widget
  *      (`<div class="cf-turnstile" ...>`) inside `#contactForm` / `#joinForm` and allow
  *      `https://challenges.cloudflare.com` in the page CSP (`script-src`/`frame-src`). When the widget is
@@ -11,8 +17,9 @@
  *      Setting `TURNSTILE_SECRET` without the frontend widget will reject every form submission with HTTP 403.
  *   3. Set secrets via `wrangler secret put WEBHOOK_URL` (private Slack or Discord incoming webhook; capped <= 1,950 chars)
  *      and `wrangler secret put ALLOWED_ORIGIN` (default: https://rlalphalabs.com).
- *   4. Bind route `rlalphalabs.com/api/contact` in Cloudflare Workers and set `data-endpoint="/api/contact"`
- *      on `#contactForm` (`index.html`) and `#joinForm` (`join/index.html`).
+ *   4. Add proxied Worker Custom Domain `api.rlalphalabs.com` in Cloudflare Workers (accepting `/api/contact`) and
+ *      set `data-endpoint="https://api.rlalphalabs.com/api/contact"` on `#contactForm` (`index.html`) and
+ *      `#joinForm` (`join/index.html`) with CSP `connect-src 'self' https://api.rlalphalabs.com;`.
  *
  * Security invariants:
  *   - Strict Origin check (browser CORS guard; paired with mandatory WAF rate limiting / optional Turnstile above).

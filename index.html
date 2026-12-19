@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YPHYHU7Cdrkfq8ehcfhIrC07XN1Y4wNc6JIyUM8Qq9g=' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YPHYHU7Cdrkfq8ehcfhIrC07XN1Y4wNc6JIyUM8Qq9g=' https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://github.com https://avatars.githubusercontent.com; connect-src 'self' https://api.rlalphalabs.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RL Alpha Labs — Quantitative Research, NSE Simulation &amp; JAX XLA Engineering</title>
   <meta name="description" content="Research-stage startup stress-testing AI trading ideas against Indian market reality: survivorship-free NSE simulation, exact fees and FIFO tax, pure-JAX engineering. No live capital deployed." />
@@ -1190,7 +1190,7 @@
             <p>The brief composer runs locally in JavaScript. Reach out directly on <a href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">LinkedIn (in/pctablet505) ↗</a>.</p>
           </div>
         </noscript>
-        <form class="cform" id="contactForm" data-endpoint="">
+        <form class="cform" id="contactForm" data-endpoint="https://api.rlalphalabs.com/api/contact">
           <div class="cform-row">
             <div class="cform-group">
               <label for="name">Your Name</label>
@@ -1217,9 +1217,10 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" placeholder="Tell us about your platform, advisory practice, audit scope, or research question..." required></textarea>
           </div>
-          <button type="submit" class="cform-submit">Prepare Inquiry Brief →</button>
+          <input type="text" name="website" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="cform-submit">Send Inquiry →</button>
           <p class="cform-err" aria-live="polite"></p>
-          <p class="cform-note">Zero data is stored on any third-party form server. Submitting formats a structured brief you can copy and send directly on <a href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">LinkedIn (in/pctablet505) ↗</a>. Do not paste client PANs, CAS PDFs, or passwords here.</p>
+          <p class="cform-note">Submits via Cloudflare Workers to the founder's private inbox (zero database or CRM storage; falls back automatically to a copyable <a href="https://www.linkedin.com/in/pctablet505/" target="_blank" rel="noopener noreferrer">LinkedIn (in/pctablet505) ↗</a> brief if unreachable). See <a href="privacy/">privacy notice</a>. Do not paste client PANs, CAS PDFs, or passwords here.</p>
         </form>
 
         <div class="cform-success" id="formSuccess">
