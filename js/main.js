@@ -110,7 +110,6 @@ function boot(data) {
   initScrollChrome();
   initSectionDots();
   initAnchors();
-  initForms();
   initParticles();
   initHeroConsoleTabs();
   Charts.init(data);
@@ -1158,20 +1157,9 @@ function initAnchors() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   FORMS — bind zero-email commercial/research intake handler
-   ═══════════════════════════════════════════════════════════════ */
-function initForms() {
-  document.querySelectorAll('form#contactForm, form#joinForm').forEach(form => {
-    form.removeAttribute('onsubmit');
-    form.removeAttribute('action');
-    form.addEventListener('submit', handleSubmit);
-  });
-}
-
-/* ═══════════════════════════════════════════════════════════════
    STICKY BOTTOM CTA — mobile only (CSS), home only
    Calm + contextual: shown only in the reading stretch, never over the
-   hero, the interactive steps, the verdicts' own CTA, the form or the footer.
+   hero, the interactive steps, the verdicts' own CTA, the contact block or the footer.
    ═══════════════════════════════════════════════════════════════ */
 function initMobileCta() {
   const contact = document.getElementById('contact');
@@ -1357,172 +1345,6 @@ function initArticleEnhancements() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   CONTACT FORM (Optional Worker POST + Zero-Email Copy Brief & LinkedIn Handoff)
-   ═══════════════════════════════════════════════════════════════ */
-function legacyCopy(text) {
-  const prevFocus = document.activeElement;
-  let ta = null;
-  try {
-    ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    return Boolean(document.execCommand('copy'));
-  } catch (e) {
-    return false;
-  } finally {
-    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
-    if (prevFocus && typeof prevFocus.focus === 'function' && document.contains(prevFocus)) {
-      prevFocus.focus({ preventScroll: true });
-    }
-  }
-}
-
-function copyTextWithFallback(text) {
-  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-    return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
-  }
-  return Promise.resolve(legacyCopy(text));
-}
-
-function showBriefPanel(form, succEl, briefText, deliveredRemote, fallbackNotice = '') {
-  const heading = succEl.querySelector('h2, h3');
-  const lead = succEl.querySelector('[data-brief-lead]');
-  const pre = succEl.querySelector('.brief-preview');
-  const copyBtn = succEl.querySelector('[data-copy-brief]');
-  const statusEl = succEl.querySelector('.brief-copy-status');
-  const editBtn = succEl.querySelector('[data-edit-brief]');
-
-  if (heading) {
-    heading.textContent = deliveredRemote ? 'Inquiry Sent' : 'Inquiry Brief Ready';
-  }
-  if (lead) {
-    lead.textContent = deliveredRemote
-      ? 'Your inquiry has been delivered. Keep a copy below for your records, or follow up directly on LinkedIn.'
-      : (fallbackNotice || 'This static site does not publish an email inbox. Copy the structured brief below and send it via LinkedIn DM to start a conversation.');
-  }
-  if (pre) pre.textContent = briefText;
-  if (statusEl) statusEl.textContent = '';
-
-  if (copyBtn && !copyBtn.dataset.bound) {
-    copyBtn.dataset.bound = '1';
-    copyBtn.addEventListener('click', () => {
-      const currentText = pre ? pre.textContent : briefText;
-      copyTextWithFallback(currentText).then(ok => {
-        if (statusEl) {
-          statusEl.textContent = ok
-            ? 'Copied to clipboard — paste directly into LinkedIn.'
-            : 'Select the brief text above and press Ctrl+C / Cmd+C.';
-        }
-      });
-    });
-  }
-  if (editBtn && !editBtn.dataset.bound) {
-    editBtn.dataset.bound = '1';
-    editBtn.addEventListener('click', () => {
-      const errNode = form.querySelector('.cform-err');
-      if (errNode) errNode.textContent = '';
-      succEl.style.display = 'none';
-      form.style.display = '';
-      const firstInput = form.querySelector('input, select, textarea');
-      if (firstInput) firstInput.focus();
-    });
-  }
-
-  form.style.display = 'none';
-  succEl.style.display = 'block';
-  const targetFocus = heading || succEl;
-  if (!targetFocus.hasAttribute('tabindex')) targetFocus.setAttribute('tabindex', '-1');
-  targetFocus.focus();
-
-  if (!deliveredRemote) {
-    copyTextWithFallback(briefText).then(ok => {
-      if (ok && statusEl) statusEl.textContent = 'Brief copied to clipboard automatically.';
-    });
-  }
-}
-
-async function handleSubmit(e) {
-  e.preventDefault();
-  const f = e.target;
-  const errEl = f.querySelector('.cform-err');
-  if (errEl) errEl.textContent = '';
-
-  const name = f.name ? f.name.value.trim() : '';
-  const mail = f.email ? f.email.value.trim() : '';
-  const type = f.type && f.type.value ? f.type.value : 'General Inquiry';
-  const msg  = f.message ? f.message.value.trim() : '';
-  if (!name) {
-    if (errEl) errEl.textContent = 'Please enter your name.';
-    if (f.name) f.name.focus();
-    return;
-  }
-  if (!mail) {
-    if (errEl) errEl.textContent = 'Please enter a reply email or LinkedIn handle.';
-    if (f.email) f.email.focus();
-    return;
-  }
-  if (f.message && f.message.required && !msg) {
-    if (errEl) errEl.textContent = 'Please enter a short message before continuing.';
-    f.message.focus();
-    return;
-  }
-
-  const pageTopic = (() => {
-    try { return (new URLSearchParams(window.location.search).get('topic') || '').trim().slice(0, 80); }
-    catch (err) { return ''; }
-  })();
-  const briefLines = [
-    `[RL Alpha Labs] ${type}`,
-    `Name: ${name}`,
-    `Reply Contact: ${mail}`,
-  ];
-  if (pageTopic) briefLines.push(`Topic Ref: ${pageTopic}`);
-  briefLines.push('', msg || '(No additional message provided)');
-  const briefText = briefLines.join('\n');
-
-  const succEl = (f.parentElement && f.parentElement.querySelector('.cform-success')) ||
-    document.getElementById('formSuccess');
-  const endpoint = (f.dataset.endpoint || '').trim();
-  const submitBtn = f.querySelector('button[type="submit"]');
-  let fallbackNotice = '';
-
-  if (endpoint) {
-    if (submitBtn) submitBtn.disabled = true;
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    const payload = { name, email: mail, type, topic: pageTopic, message: msg };
-    const turnstileEl = f.querySelector('[name="cf-turnstile-response"]');
-    if (turnstileEl && turnstileEl.value) payload.turnstileToken = turnstileEl.value.trim();
-    const hpEl = f.querySelector('[name="website"]');
-    if (hpEl && hpEl.value) payload.website = hpEl.value;
-    try {
-      const resp = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
-      if (resp.ok) {
-        if (succEl) showBriefPanel(f, succEl, briefText, true);
-        return;
-      }
-      fallbackNotice = 'The intake relay returned an error — your structured brief is ready below to copy and send on LinkedIn.';
-    } catch (err) {
-      fallbackNotice = 'Could not reach the intake relay — your structured brief is ready below to copy and send on LinkedIn.';
-    } finally {
-      clearTimeout(timer);
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  }
-
-  if (succEl) showBriefPanel(f, succEl, briefText, false, fallbackNotice);
-}
-
-/* ═══════════════════════════════════════════════════════════════
    PROGRESSIVE DISCLOSURE ACCORDIONS (Engineering Specs & 8 Traps)
    ═══════════════════════════════════════════════════════════════ */
 function initProgressiveSections() {
@@ -1639,7 +1461,7 @@ function initAboutAvatar() {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   URL QUERY STATE RESTORATION (?tab=, ?sim=, ?verdict=, ?topic=)
+   URL QUERY STATE RESTORATION (?tab=, ?sim=, ?verdict=)
    ═══════════════════════════════════════════════════════════════ */
 function initUrlState() {
   let params;
@@ -1666,68 +1488,6 @@ function initUrlState() {
     const verdictParam = params.get('verdict');
     if (verdictParam && typeof window.rlalApplyVerdictFilter === 'function') {
       window.rlalApplyVerdictFilter(verdictParam, false);
-    }
-  });
-
-  restore(() => {
-    const topicParam = (params.get('topic') || '').trim().slice(0, 200);
-    if (!topicParam) return;
-    const slug = topicParam.toLowerCase();
-    const typeSelect = document.getElementById('type');
-    const msgArea = document.getElementById('message');
-
-    const TOPIC_MAP = {
-      'engine-license': {
-        type: 'B2B Engine License (VPC / API)',
-        prompt: 'Organization / Platform:\nApproximate MF clients or monthly withdrawal volume:\nDeployment target (Python wheel / VPC container / JSON API):\n',
-      },
-      'ria-pilot': {
-        type: 'RIA / Advisor Local-First Pilot',
-        prompt: 'Practice / Advisory Name (SEBI RIA / CA / Family Office):\nTypical withdrawal sizes (e.g. ₹5L–₹50L+):\nStatement sources used (CAMS/KFintech CAS, MFU, Zerodha/Groww):\n',
-      },
-      'tax-memo': {
-        type: 'RIA / Advisor Local-First Pilot',
-        prompt: 'Practice / Advisory Name (SEBI RIA / CA / Family Office):\nTypical withdrawal sizes (e.g. ₹5L–₹50L+):\nStatement sources used (CAMS/KFintech CAS, MFU, Zerodha/Groww):\n',
-      },
-      'fintech-audit': {
-        type: 'Fintech / Wealth-Tech Calculation Audit',
-        prompt: 'System to verify (capital-gains engine / exit-load calculator / CAS parser):\nLanguage / stack:\nTarget audit window:\n',
-      },
-      'cost-check': {
-        type: 'Cost, Tax & Backtest Check (3-Day)',
-        prompt: 'Strategy segment (NSE CNC / MIS / Futures / Options):\nTypical leg size & annual turnover:\nWhat you want checked (trade log re-costing / FIFO tax drag / leakage audit):\n',
-      },
-      'audit-check': {
-        type: 'Cost, Tax & Backtest Check (3-Day)',
-        prompt: 'Strategy segment (NSE CNC / MIS / Futures / Options):\nTypical leg size & annual turnover:\nWhat you want checked:\n',
-      },
-      'backtest-audit': {
-        type: 'Fintech / Wealth-Tech Calculation Audit',
-        prompt: 'Pipeline / engine to audit:\nTarget audit window:\n',
-      },
-      'execution-audit': {
-        type: 'Fintech / Wealth-Tech Calculation Audit',
-        prompt: 'System / invariants to verify:\nTarget audit window:\n',
-      },
-      'engineering': {
-        type: 'Systems & ML Engineering',
-        prompt: 'Area of interest (JAX/XLA, simulation, tax/cost engineering):\n',
-      },
-    };
-
-    const matched = Object.prototype.hasOwnProperty.call(TOPIC_MAP, slug) ? TOPIC_MAP[slug] : null;
-    if (typeSelect) {
-      const targetVal = matched
-        ? matched.type
-        : (slug.includes('challenge') || slug.includes('test') || slug.includes('research')
-          ? 'Research Collaboration'
-          : 'General Inquiry');
-      if ([...typeSelect.options].some(o => o.value === targetVal)) {
-        typeSelect.value = targetVal;
-      }
-    }
-    if (msgArea && !msgArea.value.trim()) {
-      msgArea.value = matched ? matched.prompt : `Topic: ${topicParam}\n\n`;
     }
   });
 }

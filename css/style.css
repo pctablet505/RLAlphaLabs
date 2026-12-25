@@ -380,7 +380,7 @@ section { padding: 84px 0; position: relative; }
 #backTop:hover { color: var(--cyan); border-color: var(--cyan); }
 
 /* ─── 5. BUTTONS / PILLS / TAGS / SHARED CARDS ─────────────────── */
-.btn-primary, .btn-hero-main, .cform-submit {
+.btn-primary, .btn-hero-main {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   background: var(--cyan); color: var(--btn-fg);
   font-weight: 600; font-size: 14.5px;
@@ -389,12 +389,12 @@ section { padding: 84px 0; position: relative; }
   box-shadow: 0 4px 18px var(--cyan-d);
   cursor: pointer; text-decoration: none;
 }
-.btn-primary:hover, .btn-hero-main:hover, .cform-submit:hover {
+.btn-primary:hover, .btn-hero-main:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 24px var(--cyan-d);
   background: var(--t0); color: var(--bg0);
 }
-.btn-primary.full, .cform-submit { width: 100%; text-align: center; }
+.btn-primary.full { width: 100%; text-align: center; }
 
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -782,7 +782,6 @@ section { padding: 84px 0; position: relative; }
 /* Contact */
 #contact { background: var(--bg1); }
 .contact-wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
-.contact-right { min-width: 0; }
 .contact-left h2 {
   font-family: var(--head); font-size: clamp(26px, 3.4vw, 38px); font-weight: 800;
   color: var(--t0); line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.5px;
@@ -812,70 +811,7 @@ section { padding: 84px 0; position: relative; }
 }
 .contact-card p { color: var(--t1); font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
 .contact-wrap > * { min-width: 0; }
-.cform-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-.cform-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.cform-group label { font-size: 11.5px; font-weight: 600; color: var(--t2); letter-spacing: 0.6px; text-transform: uppercase; font-family: var(--mono); }
-.cform-group input, .cform-group select, .cform-group textarea {
-  background: var(--bg0); border: 1px solid var(--border-md);
-  border-radius: 10px; padding: 11px 14px;
-  color: var(--t0); font-family: var(--sans); font-size: 14.5px;
-  transition: border-color var(--t);
-  width: 100%; max-width: 100%; min-width: 0;
-}
-.cform-group input:focus, .cform-group select:focus, .cform-group textarea:focus {
-  outline: none; border-color: var(--cyan);
-}
-.cform-group textarea { resize: vertical; min-height: 110px; }
 .cform-note { font-size: 12px; color: var(--t3); text-align: center; line-height: 1.5; }
-.cform-success {
-  display: none;
-  background: var(--green-d); border: 1px solid var(--green);
-  border-radius: var(--rl); padding: 36px 28px; text-align: center;
-}
-.cform-success.show { display: block; }
-.success-check, .cform-success .check {
-  width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 14px;
-  background: var(--green); color: var(--btn-fg); font-weight: 700;
-  display: flex; align-items: center; justify-content: center; font-size: 22px;
-}
-.cform-success h3 { font-family: var(--head); color: var(--t0); margin-bottom: 8px; }
-.cform-success p { font-size: 14px; color: var(--t1); }
-.brief-preview {
-  text-align: left;
-  background: var(--bg0);
-  border: 1px solid var(--border-md);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin: 14px 0;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--t0);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 220px;
-  overflow-y: auto;
-}
-.brief-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 14px;
-}
-.brief-copy-status {
-  font-size: 12.5px;
-  font-family: var(--mono);
-  color: var(--cyan);
-  margin-top: 8px;
-  min-height: 18px;
-}
-.cform-err {
-  font-size: 13px;
-  color: var(--amber);
-  margin: 4px 0 0;
-  text-align: center;
-}
 .sim-calc-note {
   text-align: left;
   margin-top: 10px;
@@ -1048,7 +984,6 @@ h2:hover .anchor-link, h3:hover .anchor-link, .anchor-link:focus-visible { opaci
   .nav-cta .btn-primary { display: none; }
   .feat-grid { grid-template-columns: 1fr; }
   .fcard.span2 { grid-column: span 1; }
-  .cform-row { grid-template-columns: 1fr; }
   .about-facts { grid-template-columns: 1fr; }
   .foot-grid { grid-template-columns: 1fr; gap: 24px; }
   .contact-card, .cta-bar, .about-card { padding: 22px; }
@@ -1142,9 +1077,6 @@ h2:hover .anchor-link, h3:hover .anchor-link, .anchor-link:focus-visible { opaci
   .fact-num { font-size: 19px; }
   .pipe-step { gap: 16px; }
   .perf-chart-wrap { padding: 18px 14px; }
-
-  /* iOS: inputs < 16px trigger focus zoom — prevent it */
-  .cform-group input, .cform-group select, .cform-group textarea { font-size: 16px; }
 
   /* Tables scroll smoothly on touch */
   .exp-table-wrap { -webkit-overflow-scrolling: touch; }
@@ -2752,20 +2684,14 @@ h2:hover .anchor-link, h3:hover .anchor-link, .anchor-link:focus-visible { opaci
   .lfilt:last-child { grid-column: 1 / -1; }
 }
 
-/* Focus visibility (QA #3): keyboard focus on study rows and form fields is a real ring, not just a tint */
+/* Focus visibility (QA #3): keyboard focus on study rows is a real ring, not just a tint */
 #heroConsole .bench-row[role="option"]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-.cform-group input:focus-visible,
-.cform-group select:focus-visible,
-.cform-group textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-/* Contact — inline links read as links (not colour alone) */
-.cform-note a,
-.cform-success p a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 @media (max-width: 1020px) {
-  /* One column: heading → intro → form (the action) → collaboration types */
+  /* Contact in one column: heading → contact block (the action) → intro → collaboration types */
   .contact-wrap { gap: 0; }
   .contact-left { display: contents; }
-  .contact-left p { margin-bottom: 24px; }
+  .contact-left p { order: 1; margin: 28px 0 0; }
   .contact-channels { order: 1; margin-top: 28px; }
 }
 
@@ -2939,11 +2865,6 @@ h2:hover .anchor-link, h3:hover .anchor-link, .anchor-link:focus-visible { opaci
 .prose-page h2 .chip-edge::before { background: var(--red); }
 .prose-page h2 .chip-late::before { background: var(--blue); }
 
-/* 16.11 Join form sits in the reading column */
-.article-col { min-width: 0; }
-.join-form { max-width: 34rem; margin-top: 4px; }
-.join-form .cform-group :is(input, select, textarea):focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-
 /* 16.12 TOC — static label on desktop, real toggle button when stacked */
 .toc-toggle { display: none; }
 .research-sidebar:has(#tocList:empty) { display: none; }
@@ -3058,9 +2979,8 @@ h2:hover .anchor-link, h3:hover .anchor-link, .anchor-link:focus-visible { opaci
   html.menu-open body { overflow: hidden; }
 }
 
-/* Skip-link target / form success heading receive programmatic focus; no ring
-   around a non-interactive block */
-.skip-target:focus, .cform-success [tabindex="-1"]:focus { outline: none; }
+/* Skip-link target receives programmatic focus; no ring around a non-interactive block */
+.skip-target:focus { outline: none; }
 
 /* html { scroll-padding-top } now clears the sticky nav for every anchor,
    so article headings only need a little breathing room on top of it */
