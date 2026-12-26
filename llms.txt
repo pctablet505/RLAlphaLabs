@@ -35,4 +35,4 @@
 - [Cost, Tax & Fintech Calculation Audits](https://rlalphalabs.com/audits/): Fixed-scope internal engineering, statutory tax-oracle QA, and backtest realism checks for Indian wealth-tech platforms and trading teams
 - [Collaborate / Join the Lab](https://rlalphalabs.com/join/)
 - [Research Log & Blog](https://rlalphalabs.com/blog/)
-- Contact: via the brief composer at `https://rlalphalabs.com/#contact` or LinkedIn (`https://www.linkedin.com/in/pctablet505/`)
+- Contact: via the contact form at `https://rlalphalabs.com/#contact` (with copyable LinkedIn brief fallback) or LinkedIn (`https://www.linkedin.com/in/pctablet505/`)

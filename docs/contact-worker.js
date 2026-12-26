@@ -22,6 +22,8 @@
  *      `#joinForm` (`join/index.html`) with CSP `connect-src 'self' https://api.rlalphalabs.com;`.
  *
  * Security invariants:
+ *   - Exact pathname guard: rejects any request whose URL pathname is not strictly `/api/contact` with HTTP 404
+ *     before method/origin/body processing (prevents bypassing the path-scoped WAF rate-limiting rule).
  *   - Strict Origin check (browser CORS guard; paired with mandatory WAF rate limiting / optional Turnstile above).
  *   - Streaming 8 KiB UTF-8 byte cap enforced BEFORE full body buffering (blocks multi-byte & chunked abuse).
  *   - Strict JSON object & string-type validation (rejects `null`, arrays, and nested objects).
@@ -124,6 +126,16 @@ async function cancelBody(resp) {
 
 export default {
   async fetch(request, env) {
+    if (new URL(request.url).pathname !== "/api/contact") {
+      return new Response("Not Found", {
+        status: 404,
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+
     const allowedOrigin = (env.ALLOWED_ORIGIN || "https://rlalphalabs.com").replace(/\/+$/, "");
     const reqOrigin = (request.headers.get("Origin") || "").replace(/\/+$/, "");
     const corsOrigin = reqOrigin === allowedOrigin ? allowedOrigin : "";
